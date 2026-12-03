@@ -1,0 +1,14 @@
+# Site-wide settings. Edit freely, then save — the site rebuilds itself.
+
+title   = "Future of LA"
+author  = "Your Name"          # ← put your name here
+tagline = "Projects reshaping Los Angeles — the ones being built, the ones being planned, and a few of my own."
+
+# The About page. Markdown works here (between the triple quotes).
+about = """
+I'm fascinated by how Los Angeles could work better: how people move, where the city grows, and what it could look like in 20 years.
+
+This site tracks real projects that are under construction or in planning, alongside my own proposals. Projects marked **My idea** are concepts I've designed myself and aren't official plans.
+
+*Status info for real projects comes from public sources linked on each project page. Check those sources for the latest.*
+"""

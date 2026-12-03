@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Future of LA</title>
+  <meta name="description" content="Projects reshaping Los Angeles, mapped.">
+  <!-- MapLibre: the map library (loaded from a CDN, nothing to install) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"></span><span data-site-title>Future of LA</span></a>
+    <nav class="site-nav">
+      <a href="index.html" class="active">Map</a>
+      <a href="about.html">About</a>
+    </nav>
+    <span class="byline" data-site-author></span>
+  </header>
+
+  <main class="map-layout">
+    <aside class="sidebar">
+      <h1>What's next<br>for Los Angeles</h1>
+      <p class="tagline" id="tagline"></p>
+      <div class="chips" id="chips"></div>
+      <div class="project-list" id="list"></div>
+    </aside>
+
+    <section class="map-stage">
+      <div id="map" class="map"></div>
+
+      <div class="mode-toggle" role="group" aria-label="Map view">
+        <button data-mode="2d" class="active">2D</button>
+        <button data-mode="3d">3D</button>
+      </div>
+
+      <div class="layers-box">
+        <span class="title">Existing</span>
+        <label><input type="checkbox" data-layer="rail"><span class="swatch rail"></span>Metro rail</label>
+        <label><input type="checkbox" data-layer="bike"><span class="swatch bike"></span>Bike paths</label>
+      </div>
+
+      <div class="legend" id="legend"></div>
+      <div class="fly-hint" id="fly-hint">Flying the route · drag or scroll to stop</div>
+
+      <aside class="panel" id="panel" aria-live="polite">
+        <button class="panel-close" id="panel-close" aria-label="Close">×</button>
+        <div class="panel-inner" id="panel-body"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

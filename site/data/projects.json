@@ -1,0 +1,319 @@
+{
+ "site": {
+  "title": "Future of LA",
+  "author": "Your Name",
+  "tagline": "Projects reshaping Los Angeles \u2014 the ones being built, the ones being planned, and a few of my own.",
+  "about_md": "I'm fascinated by how Los Angeles could work better: how people move, where the city grows, and what it could look like in 20 years.\n\nThis site tracks real projects that are under construction or in planning, alongside my own proposals. Projects marked **My idea** are concepts I've designed myself and aren't official plans.\n\n*Status info for real projects comes from public sources linked on each project page. Check those sources for the latest.*\n",
+  "statuses": {
+   "built": "Built",
+   "construction": "Under construction",
+   "planned": "Planned",
+   "idea": "My idea"
+  }
+ },
+ "projects": [
+  {
+   "slug": "olympic-skyway",
+   "title": "Olympic E-Bike Skyway",
+   "status": "idea",
+   "status_label": "My idea",
+   "category": "Mobility",
+   "summary": "An elevated, protected e-bike highway above Olympic Blvd, from the LA River to the Santa Monica beach.",
+   "year": "Concept",
+   "location": [
+    -118.39959,
+    34.0597
+   ],
+   "bbox": [
+    -118.49804,
+    34.0115,
+    -118.22507,
+    34.05971
+   ],
+   "length_km": 28.12,
+   "elevated": true,
+   "model": "",
+   "image": "",
+   "links": [],
+   "order": 1,
+   "chapters": [
+    {
+     "title": "It starts at the river",
+     "text_md": "The Skyway lifts off at the **LA River**, where it would meet the planned LA River Path, a protected north\u2013south spine. Together they'd form a cross through the middle of the city.\n",
+     "camera": {
+      "zoom": 16.0,
+      "pitch": 62.0,
+      "bearing": 91.1,
+      "center": [
+       -118.2251012,
+       34.0255505
+      ]
+     }
+    },
+    {
+     "title": "Over Downtown",
+     "text_md": "Past the Fashion District and over Figueroa by **LA Live and the Convention Center**: thousands of jobs and events within a few minutes' ride, with no cars to fight.\n",
+     "camera": {
+      "zoom": 15.6,
+      "pitch": 62.0,
+      "bearing": -68.2,
+      "center": [
+       -118.2656068,
+       34.0453868
+      ]
+     }
+    },
+    {
+     "title": "Koreatown & Mid-City",
+     "text_md": "West of the 110, Olympic straightens out into one of the densest stretches of the city. This is where the Skyway would see its heaviest everyday use: commutes, errands and school trips.\n",
+     "camera": {
+      "zoom": 15.2,
+      "pitch": 62.0,
+      "bearing": -89.6,
+      "center": [
+       -118.3090998,
+       34.0526222
+      ]
+     }
+    },
+    {
+     "title": "Century City",
+     "text_md": "The route curves through **Century City**. Here it crosses the future D Line Century City station, so riders can switch between bike and subway.\n",
+     "camera": {
+      "zoom": 15.8,
+      "pitch": 62.0,
+      "bearing": -154.5,
+      "center": [
+       -118.4142374,
+       34.0553754
+      ]
+     }
+    },
+    {
+     "title": "Into Santa Monica",
+     "text_md": "Across the Westside and into Santa Monica, alongside the I-10 and the E Line.\n",
+     "camera": {
+      "zoom": 15.2,
+      "pitch": 62.0,
+      "bearing": -104.2,
+      "center": [
+       -118.4600489,
+       34.0311612
+      ]
+     }
+    },
+    {
+     "title": "Down to the sand",
+     "text_md": "The deck comes down to the **Santa Monica Beach Path** just north of the pier: from the LA River to the Pacific in about 17 miles.\n",
+     "camera": {
+      "zoom": 16.4,
+      "pitch": 62.0,
+      "bearing": -131.3,
+      "center": [
+       -118.49804,
+       34.01152
+      ]
+     }
+    }
+   ],
+   "body_md": "> **Draft:** a starting outline. Rewrite it in your own words.\n\n## The idea\n\nA continuous, grade-separated e-bike and scooter highway running above Olympic Boulevard, all the way from the **LA River** in the east to the **Santa Monica beach path** in the west. No cross traffic, no car doors, no stoplights.\n\n## Why Olympic\n\n- It runs east\u2013west for the whole basin, linking the Arts District, Downtown, Koreatown, Mid-City, Century City and Santa Monica.\n- It's wide enough that support columns could sit in the median.\n- It runs roughly parallel to the I-10 and the D Line, so it fills a different gap: short and medium trips that are too long to walk but don't need a train.\n\n## Design notes\n\n- **Deck:** about 8 m wide, two lanes each way, about 7 m above the street (clear of trucks and buses).\n- **Supports:** single columns in the median, about every 80 m.\n- **Access:** ramps or lifts at major crossings and Metro stations.\n- **Ends:** connects to the LA River Path in the east and drops down to the beach bike path near the Santa Monica Pier in the west.\n\n## Open questions\n\n- Where do on/off ramps go, and how many?\n- Shade, lighting and wind exposure.\n- Cost, phasing, and which segment gets built first.\n"
+  },
+  {
+   "slug": "east-sfv-light-rail",
+   "title": "East San Fernando Valley Light Rail",
+   "status": "construction",
+   "status_label": "Under construction",
+   "category": "Transit",
+   "summary": "A 6.7-mile light rail line with 11 stations along Van Nuys Blvd.",
+   "year": "2031",
+   "location": [
+    -118.4489,
+    34.2214
+   ],
+   "bbox": [
+    -118.4489,
+    34.2214,
+    -118.4489,
+    34.2214
+   ],
+   "length_km": null,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "links": [
+    {
+     "label": "Metro project page",
+     "url": "https://www.metro.net/projects/east-sfv/"
+    }
+   ],
+   "order": 100,
+   "chapters": [],
+   "body_md": "The Valley's first light rail since the Pacific Electric Red Cars stopped running. It runs along Van Nuys Boulevard from the G Line up to San Fernando Road.\n\nMetro held the ceremonial groundbreaking in October 2026 and estimates completion in 2031.\n"
+  },
+  {
+   "slug": "la-river-path",
+   "title": "LA River Path",
+   "status": "planned",
+   "status_label": "Planned",
+   "category": "Active transportation",
+   "summary": "Closing the 8-mile gap in the LA River bike and walking path through Downtown.",
+   "year": "2031 (initial phase)",
+   "location": [
+    -118.229,
+    34.042
+   ],
+   "bbox": [
+    -118.229,
+    34.042,
+    -118.229,
+    34.042
+   ],
+   "length_km": null,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "links": [
+    {
+     "label": "Metro project page",
+     "url": "https://www.metro.net/projects/lariverpath/"
+    }
+   ],
+   "order": 100,
+   "chapters": [],
+   "body_md": "A walking and biking path along the river between Elysian Valley and Vernon/Maywood, passing Downtown, the Arts District and Boyle Heights. It would close the longest remaining gap and create a continuous path of about 32 miles from the San Fernando Valley to Long Beach.\n\nMetro released the Draft EIR at the end of 2025. Its target for the initial phase is 2031. The Olympic E-Bike Skyway would connect to this path at its eastern end.\n"
+  },
+  {
+   "slug": "lax-people-mover",
+   "title": "LAX Automated People Mover",
+   "status": "construction",
+   "status_label": "Under construction",
+   "category": "Transit",
+   "summary": "A 2.25-mile elevated train linking the LAX terminals to the Metro transit center and rental cars.",
+   "year": "2027 (target)",
+   "location": [
+    -118.393,
+    33.9452
+   ],
+   "bbox": [
+    -118.393,
+    33.9452,
+    -118.393,
+    33.9452
+   ],
+   "length_km": null,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "links": [
+    {
+     "label": "ABC7: opening delayed to at least January 2027",
+     "url": "https://abc7.com/post/lax-people-mover-trains-opening-delayed-time-least-january-2027/19871969/"
+    }
+   ],
+   "order": 100,
+   "chapters": [],
+   "body_md": "An elevated, automated train on a 2.25-mile loop with six stations, linking the central terminal area to the LAX/Metro Transit Center, parking and the consolidated rental car facility.\n\nThe project has had repeated delays. As of late September 2026, trains were running a full schedule without passengers, and passenger service was expected no earlier than early January 2027, with a warning that the date could slip again.\n"
+  },
+  {
+   "slug": "d-line-extension",
+   "title": "Metro D Line Subway Extension",
+   "status": "construction",
+   "status_label": "Under construction",
+   "category": "Transit",
+   "summary": "Extending the subway about nine miles west under Wilshire Blvd from Koreatown to Westwood.",
+   "year": "2026\u20132027",
+   "location": [
+    -118.417,
+    34.0592
+   ],
+   "bbox": [
+    -118.417,
+    34.0592,
+    -118.417,
+    34.0592
+   ],
+   "length_km": null,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "links": [
+    {
+     "label": "Metro project page",
+     "url": "https://www.metro.net/projects/westside/"
+    },
+    {
+     "label": "Streetsblog LA: Section 1 opening date",
+     "url": "https://la.streetsblog.org/2026/02/26/metro-d-line-subway-extension-will-open-friday-may-8"
+    }
+   ],
+   "order": 100,
+   "chapters": [],
+   "body_md": "The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood, built in three sections.\n\n- **Section 1 opened on May 8, 2026**, adding Wilshire/La Brea, Wilshire/Fairfax and Wilshire/La Cienega stations.\n- **Section 2** (Beverly Hills and Century City) and **Section 3** (Westwood/UCLA and Westwood/VA) are still under construction. Metro's 2025 project sheet puts Section 2 in service in spring 2027.\n"
+  },
+  {
+   "slug": "sepulveda-transit-corridor",
+   "title": "Sepulveda Transit Corridor",
+   "status": "planned",
+   "status_label": "Planned",
+   "category": "Transit",
+   "summary": "An underground heavy rail line under the Sepulveda Pass connecting the Valley and the Westside.",
+   "year": "TBD",
+   "location": [
+    -118.473,
+    34.115
+   ],
+   "bbox": [
+    -118.473,
+    34.115,
+    -118.473,
+    34.115
+   ],
+   "length_km": null,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "links": [
+    {
+     "label": "Metro project page",
+     "url": "https://www.metro.net/projects/sepulvedacorridor/"
+    }
+   ],
+   "order": 100,
+   "chapters": [],
+   "body_md": "In January 2026 the Metro Board chose its preferred alternative: underground heavy rail between the Van Nuys Metrolink station and the E Line Expo/Sepulveda station. It offers a transit alternative to the 405 through the pass.\n"
+  },
+  {
+   "slug": "southeast-gateway-line",
+   "title": "Southeast Gateway Line",
+   "status": "planned",
+   "status_label": "Planned",
+   "category": "Transit",
+   "summary": "A 14.5-mile light rail line from Artesia to the A Line in South LA.",
+   "year": "2035",
+   "location": [
+    -118.188,
+    33.942
+   ],
+   "bbox": [
+    -118.188,
+    33.942,
+    -118.188,
+    33.942
+   ],
+   "length_km": null,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "links": [
+    {
+     "label": "Metro project page",
+     "url": "https://www.metro.net/projects/southeastgateway/"
+    }
+   ],
+   "order": 100,
+   "chapters": [],
+   "body_md": "New light rail serving southeast LA County: Artesia, Cerritos, Bellflower, Paramount, Downey, South Gate, Cudahy, Bell, Huntington Park and Vernon. The first segment runs to the A Line's Slauson station.\n\nThe project is in design, with early utility and freight-rail relocation work under way. Metro's estimated completion is 2035.\n"
+  }
+ ],
+ "built_at": "2026-12-02 21:06:49"
+}

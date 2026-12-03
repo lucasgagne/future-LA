@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project · Future of LA</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  <!-- marked: turns the Markdown you write into HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"></span><span data-site-title>Future of LA</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Map</a>
+      <a href="about.html">About</a>
+    </nav>
+    <span class="byline" data-site-author></span>
+  </header>
+
+  <section class="project-hero">
+    <div id="map" class="map"></div>
+    <div class="mode-toggle" role="group" aria-label="Map view">
+      <button data-mode="2d">2D</button>
+      <button data-mode="3d" class="active">3D</button>
+    </div>
+    <div class="fly-hint" id="fly-hint">Flying the route · drag or scroll to stop</div>
+  </section>
+
+  <article class="article" id="article"></article>
+
+  <script type="module" src="js/project.js"></script>
+</body>
+</html>

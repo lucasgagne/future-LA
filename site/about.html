@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Future of LA</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"></span><span data-site-title>Future of LA</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Map</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+    <span class="byline" data-site-author></span>
+  </header>
+  <main class="about prose">
+    <h1>About</h1>
+    <div id="about"></div>
+  </main>
+  <script type="module">
+    import { loadData, applySiteInfo } from "./js/data.js";
+    const { site } = await loadData();
+    applySiteInfo(site);
+    document.title = `About · ${site.title}`;
+    document.getElementById("about").innerHTML = marked.parse(site.about_md || "");
+  </script>
+</body>
+</html>
