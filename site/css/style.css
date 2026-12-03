@@ -187,7 +187,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .map-stage { grid-row: 1; height: 58vh; }
   .sidebar { grid-row: 2; border-right: 0; overflow: visible; }
   .byline { display: none; }
-  .panel { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 70%; }
+  .panel { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 52%; }
+  .panel-inner { padding: 16px 18px 18px; }
+  .panel h2 { font-size: 19px; }
+  .panel .meta { gap: 6px; margin-bottom: 12px; }
   .legend { display: none; }
   .article h1 { font-size: 31px; }
 }
@@ -229,5 +232,56 @@ body.has-story .article { margin: 0; width: 42%; max-width: none; padding: 38px 
   body.has-story .project-hero { left: 0; width: 100%; bottom: auto; height: 46vh; border-left: 0; border-bottom: 1px solid var(--line); z-index: 4; }
   body.has-story .article { width: 100%; padding: calc(46vh + 24px) 20px 30vh; }
   .chapter { min-height: 60vh; }
-  .layers-box { top: auto; bottom: 14px; }
+  .layers-box { top: 62px; }
+}
+
+/* ---------------------------------------------------------------- projects gallery */
+.gallery-page { max-width: 1180px; margin: 0 auto; padding: 44px 24px 90px; }
+.gallery-head h1 { font-size: 40px; letter-spacing: -.035em; margin: 0 0 8px; }
+.gallery-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 24px; }
+.gallery-tools .chips { margin: 0; }
+.search {
+  font: inherit; font-size: 14px; padding: 9px 13px; width: 260px; max-width: 100%;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); outline: none;
+}
+.search:focus { border-color: #bdbdb5; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.tile {
+  --c: var(--planned);
+  display: flex; flex-direction: column; gap: 8px; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.tile.built { --c: var(--built); } .tile.construction { --c: var(--construction); }
+.tile.planned { --c: var(--planned); } .tile.idea { --c: var(--idea); }
+.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #d6d6cf; }
+.tile-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.tile-icon {
+  width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
+  color: var(--c); background: color-mix(in srgb, var(--c) 12%, white);
+}
+.tile h3 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
+.tile p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+.tile-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tile .go { color: var(--text); font-weight: 600; white-space: nowrap; }
+.tile:hover .go { color: var(--c); }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+
+/* small icon on map-page cards */
+.card-icon { width: 26px; height: 26px; border-radius: 8px; display: inline-grid; place-items: center; color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, #999) 12%, white); flex: none; }
+.card.built { --c: var(--built); } .card.construction { --c: var(--construction); }
+.card.planned { --c: var(--planned); } .card.idea { --c: var(--idea); }
+.card-head { display: flex; gap: 10px; align-items: flex-start; }
+
+/* prev / next on project pages */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
+.pager a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface); }
+.pager a:hover { border-color: #cfcfc8; box-shadow: var(--shadow); }
+.pager small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+.pager .next { text-align: right; grid-column: 2; }
+.crumbs { display: flex; gap: 14px; }
+
+@media (max-width: 820px) {
+  .gallery-head h1 { font-size: 31px; }
+  .search { width: 100%; }
 }

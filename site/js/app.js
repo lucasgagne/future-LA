@@ -1,6 +1,7 @@
 // Home page: project list + map + detail panel.
 import { loadData, esc, applySiteInfo, hasRoute } from "./data.js";
 import { createMapView } from "./map/map-view.js";
+import { iconFor, iconSvg } from "./icons.js";
 
 const $ = (sel) => document.querySelector(sel);
 const PANEL_WIDTH = 410; // px kept clear on the right when the panel is open
@@ -50,10 +51,15 @@ function renderChips() {
 function renderList() {
   const visible = projects.filter((p) => activeStatuses.has(p.status));
   $("#list").innerHTML = visible.map((p) => `
-    <button class="card ${p.status === "idea" ? "idea" : ""} ${p.slug === selected ? "selected" : ""}" data-slug="${p.slug}">
-      <div class="card-top"><span class="dot ${p.status}"></span>${esc(p.status_label)}${p.category ? " · " + esc(p.category) : ""}</div>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.summary)}</p>
+    <button class="card ${p.status} ${p.slug === selected ? "selected" : ""}" data-slug="${p.slug}">
+      <div class="card-head">
+        <span class="card-icon">${iconSvg(iconFor(p), 16)}</span>
+        <div>
+          <div class="card-top"><span class="dot ${p.status}"></span>${esc(p.status_label)}${p.category ? " · " + esc(p.category) : ""}</div>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.summary)}</p>
+        </div>
+      </div>
     </button>`).join("");
   document.querySelectorAll(".card").forEach((card) => {
     card.addEventListener("click", () => select(card.dataset.slug));
@@ -84,7 +90,8 @@ function select(slug) {
       ${route ? `<button class="btn ${p.status === "idea" ? "accent" : ""}" id="fly">▶ Fly the route</button>` : ""}
     </div>`;
   $("#panel").classList.add("open");
-  view.setPadding({ right: window.innerWidth > 820 ? PANEL_WIDTH : 40 });
+  const narrow = window.innerWidth <= 820;
+  view.setPadding(narrow ? { right: 40, bottom: $("#panel").offsetHeight + 20 } : { right: PANEL_WIDTH, bottom: 40 });
   view.focus(slug);
   $("#fly")?.addEventListener("click", () => view.flyRoute(slug));
   renderList();
@@ -94,7 +101,7 @@ $("#panel-close").addEventListener("click", () => {
   $("#panel").classList.remove("open");
   selected = null;
   history.replaceState(null, "", location.pathname);
-  view.setPadding({ right: 40 });
+  view.setPadding({ right: 40, bottom: 40 });
   renderList();
 });
 

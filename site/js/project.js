@@ -22,7 +22,10 @@ document.body.classList.toggle("has-story", story);
 // ---------------------------------------------------------------- article
 $("#article").innerHTML = `
   <div id="intro">
-    <a class="back" href="index.html#${encodeURIComponent(p.slug)}">← Back to the map</a>
+    <div class="crumbs">
+      <a class="back" href="projects.html">← All projects</a>
+      <a class="back" href="index.html#${encodeURIComponent(p.slug)}">See it on the map</a>
+    </div>
     <h1>${esc(p.title)}</h1>
     <p class="summary">${esc(p.summary)}</p>
     <dl class="meta">
@@ -44,7 +47,16 @@ $("#article").innerHTML = `
     </div>`).join("")}</section>` : ""}
   ${p.image ? `<p><img src="${esc(p.image)}" alt="" style="width:100%;border-radius:14px"></p>` : ""}
   <div class="prose">${marked.parse(p.body_md)}</div>
-  ${p.links?.length ? `<div class="links"><h4>Sources & links</h4>${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url)} ↗</a>`).join("")}</div>` : ""}`;
+  ${p.links?.length ? `<div class="links"><h4>Sources & links</h4>${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url)} ↗</a>`).join("")}</div>` : ""}
+  ${pager()}`;
+
+// previous / next project, in the same order as the Projects page
+function pager() {
+  const i = projects.findIndex((x) => x.slug === p.slug);
+  const prev = projects[i - 1], next = projects[i + 1];
+  const link = (q, cls, label) => q ? `<a class="${cls}" href="project.html?p=${encodeURIComponent(q.slug)}"><small>${label}</small>${esc(q.title)}</a>` : "";
+  return `<nav class="pager">${link(prev, "prev", "← Previous")}${link(next, "next", "Next →")}</nav>`;
+}
 
 // ---------------------------------------------------------------- map
 const view = createMapView($("#map"), { mode: "3d" });

@@ -358,6 +358,7 @@ def build(verbose: bool = True) -> bool:
                 "elevated": bool(meta.get("elevated")),
                 "model": meta.get("model", ""),
                 "image": meta.get("image", ""),
+                "icon": meta.get("icon", ""),
                 "links": meta.get("links", []),
                 "order": meta.get("order", 100),
                 "chapters": chapters,

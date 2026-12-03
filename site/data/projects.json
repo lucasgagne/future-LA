@@ -34,6 +34,7 @@
    "elevated": true,
    "model": "",
    "image": "",
+   "icon": "",
    "links": [],
    "order": 1,
    "chapters": [
@@ -140,6 +141,7 @@
    "elevated": false,
    "model": "",
    "image": "",
+   "icon": "",
    "links": [
     {
      "label": "Metro project page",
@@ -172,6 +174,7 @@
    "elevated": false,
    "model": "",
    "image": "",
+   "icon": "",
    "links": [
     {
      "label": "Metro project page",
@@ -204,6 +207,7 @@
    "elevated": false,
    "model": "",
    "image": "",
+   "icon": "",
    "links": [
     {
      "label": "ABC7: opening delayed to at least January 2027",
@@ -236,6 +240,7 @@
    "elevated": false,
    "model": "",
    "image": "",
+   "icon": "",
    "links": [
     {
      "label": "Metro project page",
@@ -272,6 +277,7 @@
    "elevated": false,
    "model": "",
    "image": "",
+   "icon": "",
    "links": [
     {
      "label": "Metro project page",
@@ -304,6 +310,7 @@
    "elevated": false,
    "model": "",
    "image": "",
+   "icon": "",
    "links": [
     {
      "label": "Metro project page",
@@ -315,5 +322,5 @@
    "body_md": "New light rail serving southeast LA County: Artesia, Cerritos, Bellflower, Paramount, Downey, South Gate, Cudahy, Bell, Huntington Park and Vernon. The first segment runs to the A Line's Slauson station.\n\nThe project is in design, with early utility and freight-rail relocation work under way. Metro's estimated completion is 2035.\n"
   }
  ],
- "built_at": "2026-12-02 21:06:49"
+ "built_at": "2026-12-03 11:03:56"
 }
