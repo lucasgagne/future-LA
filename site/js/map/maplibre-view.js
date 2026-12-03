@@ -3,9 +3,11 @@
 import { STATUS_COLORS, STRUCTURE_COLORS, CONTEXT_COLORS } from "./colors.js";
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
+const LAYERS_URL = "data/layers/"; // written by scripts/fetch_layers.py
 const LA_VIEW = { center: [-118.36, 34.04], zoom: 10.2 };
 const VIEW_3D = { pitch: 58, bearing: -18 };
 const FONT = ["Noto Sans Regular"];
+const GHOST = 0.16; // opacity of non-selected projects while one is spotlighted
 
 const statusColor = ["match", ["get", "status"],
   "built", STATUS_COLORS.built,
@@ -21,6 +23,9 @@ export class MapLibreView {
     this.data = { projects: [], shapes: empty(), structures: empty() };
     this.padding = { top: 40, right: 40, bottom: 40, left: 40 };
     this.hovered = null;
+    this.selected = null;
+    this.statuses = null; // null = all
+    this.context = { rail: false, bike: false };
 
     this.map = new maplibregl.Map({
       container,
@@ -34,14 +39,14 @@ export class MapLibreView {
     this.map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
 
     this.tooltip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "fl-tip" });
-    this.ready = new Promise((resolve) => this.map.on("load", () => { this._setup(); resolve(this); }));
+    this.ready = new Promise((resolve) => this.map.on("load", async () => { await this._setup(); resolve(this); }));
   }
 
   on(event, fn) { (this.handlers[event] ||= []).push(fn); return this; }
   _emit(event, ...args) { (this.handlers[event] || []).forEach((fn) => fn(...args)); }
 
   // ------------------------------------------------------------ setup
-  _setup() {
+  async _setup() {
     const m = this.map;
     const style = m.getStyle();
     const vectorId = style.sources.openmaptiles ? "openmaptiles"
@@ -62,41 +67,93 @@ export class MapLibreView {
       }, firstSymbol);
     }
 
-    // Context layers drawn straight from the basemap's OpenStreetMap data (no extra downloads).
-    if (vectorId) {
+    await this._addContextLayers(vectorId);
+    this._addProjectLayers();
+    this._wireEvents();
+    this._applyData();
+    this._applyFilters();
+    window.__flMap = m; // handy for poking at the map from the browser console
+  }
+
+  // Existing Metro rail + bike network. Prefers our own files (every zoom, official
+  // colors); falls back to the basemap's data if fetch_layers.py hasn't been run.
+  async _addContextLayers(vectorId) {
+    const m = this.map;
+    const have = async (f) => { try { return (await fetch(LAYERS_URL + f, { method: "HEAD" })).ok; } catch { return false; } };
+    const [hasMetro, hasBike] = await Promise.all([have("metro.geojson"), have("bike.geojson")]);
+    const vis = (on) => ({ visibility: on ? "visible" : "none" });
+
+    // ---- bike
+    if (hasBike) {
+      // ~1 MB, so it's only downloaded the first time the bike layer is switched on
+      m.addSource("ctx-bike", { type: "geojson", data: empty() });
+      this._lazy = { "ctx-bike": LAYERS_URL + "bike.geojson" };
+      m.addLayer({ id: "ctx-bike-lane", type: "line", source: "ctx-bike", minzoom: 10.5,
+        filter: ["==", ["get", "kind"], "lane"], layout: { ...vis(false), "line-cap": "round" },
+        paint: { "line-color": CONTEXT_COLORS.bikeLane, "line-opacity": 0.85,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 0.6, 13, 1.4, 17, 3] } });
+      m.addLayer({ id: "ctx-bike", type: "line", source: "ctx-bike", minzoom: 8.5,
+        filter: ["in", ["get", "kind"], ["literal", ["path", "protected"]]], layout: { ...vis(false), "line-cap": "round" },
+        paint: { "line-color": CONTEXT_COLORS.bike, "line-opacity": 0.9,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 8.5, 0.8, 12, 1.8, 17, 4] } });
+    } else if (vectorId) {
       m.addLayer({ id: "ctx-bike", type: "line", source: vectorId, "source-layer": "transportation", minzoom: 11,
         filter: ["all", ["==", ["get", "class"], "path"], ["==", ["get", "subclass"], "cycleway"]],
-        layout: { visibility: "none", "line-cap": "round" },
+        layout: { ...vis(false), "line-cap": "round" },
         paint: { "line-color": CONTEXT_COLORS.bike, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.2, 16, 3.5], "line-opacity": 0.85 } });
-      m.addLayer({ id: "ctx-rail", type: "line", source: vectorId, "source-layer": "transportation",
-        filter: ["all", ["==", ["get", "class"], "transit"], ["in", ["get", "subclass"], ["literal", ["subway", "light_rail", "monorail"]]]],
-        layout: { visibility: "none", "line-cap": "round" },
-        paint: {
-          "line-color": CONTEXT_COLORS.rail,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 16, 5],
-          "line-opacity": ["match", ["get", "brunnel"], "tunnel", 0.55, 0.9],
-          "line-dasharray": ["match", ["get", "brunnel"], "tunnel", ["literal", [1.5, 1]], ["literal", [1, 0]]],
-        } });
     }
 
+    // ---- Metro
+    if (hasMetro) {
+      m.addSource("ctx-metro", { type: "geojson", data: LAYERS_URL + "metro.geojson" });
+      const width = ["interpolate", ["linear"], ["zoom"], 8, 2, 11, 3, 14, 4.8, 17, 7.5];
+      const casing = ["interpolate", ["linear"], ["zoom"], 8, 3.4, 11, 5, 14, 7.5, 17, 10.5];
+      m.addLayer({ id: "ctx-rail-casing", type: "line", source: "ctx-metro", layout: { ...vis(false), "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#ffffff", "line-width": casing, "line-opacity": ["case", ["get", "underground"], 0.6, 1] } });
+      // underground: same color, dashed and a little lighter
+      m.addLayer({ id: "ctx-rail-under", type: "line", source: "ctx-metro", filter: ["==", ["get", "underground"], true],
+        layout: { ...vis(false), "line-join": "round" },
+        paint: { "line-color": ["get", "color"], "line-width": width, "line-opacity": 0.7, "line-dasharray": [1.6, 1.1] } });
+      m.addLayer({ id: "ctx-rail", type: "line", source: "ctx-metro", filter: ["!=", ["get", "underground"], true],
+        layout: { ...vis(false), "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": ["get", "color"], "line-width": width } });
+      if (await have("stations.geojson")) {
+        m.addSource("ctx-stations", { type: "geojson", data: LAYERS_URL + "stations.geojson" });
+        m.addLayer({ id: "ctx-stations", type: "circle", source: "ctx-stations", minzoom: 11, layout: vis(false),
+          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2.2, 15, 5], "circle-color": "#ffffff",
+            "circle-stroke-color": "#3a3a44", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 11, 1, 15, 2] } });
+        m.addLayer({ id: "ctx-station-labels", type: "symbol", source: "ctx-stations", minzoom: 13.5, layout: {
+          ...vis(false), "text-field": ["get", "name"], "text-font": FONT, "text-size": 11, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true },
+          paint: { "text-color": "#3a3a44", "text-halo-color": "#fff", "text-halo-width": 1.4 } });
+      }
+    } else if (vectorId) {
+      m.addLayer({ id: "ctx-rail", type: "line", source: vectorId, "source-layer": "transportation",
+        filter: ["all", ["==", ["get", "class"], "transit"], ["in", ["get", "subclass"], ["literal", ["subway", "light_rail", "monorail"]]]],
+        layout: { ...vis(false), "line-cap": "round" },
+        paint: { "line-color": CONTEXT_COLORS.rail, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 16, 5] } });
+    }
+  }
+
+  _addProjectLayers() {
+    const m = this.map;
     m.addSource("fl-shapes", { type: "geojson", data: empty(), promoteId: "slug" });
     m.addSource("fl-pins", { type: "geojson", data: empty(), promoteId: "slug" });
     m.addSource("fl-structures", { type: "geojson", data: empty() });
-
-    const hover = (a, b) => ["case", ["boolean", ["feature-state", "hover"], false], a, b];
+    const isLine = ["==", ["geometry-type"], "LineString"];
 
     m.addLayer({ id: "fl-area", type: "fill", source: "fl-shapes", filter: ["==", ["geometry-type"], "Polygon"],
-      paint: { "fill-color": statusColor, "fill-opacity": hover(0.28, 0.14) } });
-    m.addLayer({ id: "fl-line-casing", type: "line", source: "fl-shapes", filter: ["==", ["geometry-type"], "LineString"],
+      paint: { "fill-color": statusColor, "fill-opacity": 0.14 } });
+    // soft glow under the spotlighted project's line
+    m.addLayer({ id: "fl-line-glow", type: "line", source: "fl-shapes", filter: ["==", ["get", "slug"], ""],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": statusColor, "line-blur": 6, "line-opacity": 0.45,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 16, 16, 30] } });
+    m.addLayer({ id: "fl-line-casing", type: "line", source: "fl-shapes", filter: isLine,
       layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 6, 16, 14] } });
-    m.addLayer({ id: "fl-line", type: "line", source: "fl-shapes", filter: ["==", ["geometry-type"], "LineString"],
+    m.addLayer({ id: "fl-line", type: "line", source: "fl-shapes", filter: isLine,
       layout: { "line-cap": "round", "line-join": "round" },
-      paint: {
-        "line-color": statusColor,
-        "line-width": ["interpolate", ["linear"], ["zoom"], 10, hover(5, 3.2), 16, hover(11, 8)],
-        "line-opacity": 0.95,
-      } });
+      paint: { "line-color": statusColor, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 3.2, 16, 8] } });
 
     m.addLayer({ id: "fl-structures", type: "fill-extrusion", source: "fl-structures",
       layout: { visibility: this.mode === "3d" ? "visible" : "none" },
@@ -108,22 +165,19 @@ export class MapLibreView {
         "fill-extrusion-opacity": 0.96,
       } });
 
+    // pulsing halo under the spotlighted project's pin
+    m.addLayer({ id: "fl-pin-halo", type: "circle", source: "fl-pins", filter: ["==", ["get", "slug"], ""],
+      paint: { "circle-color": statusColor, "circle-radius": 16, "circle-opacity": 0.25, "circle-pitch-alignment": "viewport" } });
     m.addLayer({ id: "fl-pins", type: "circle", source: "fl-pins",
-      paint: {
-        "circle-color": statusColor,
-        "circle-radius": hover(10, 7),
-        "circle-stroke-color": "#ffffff",
-        "circle-stroke-width": 2.5,
-        "circle-pitch-alignment": "viewport",
-      } });
+      paint: { "circle-color": statusColor, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5, "circle-pitch-alignment": "viewport" } });
     m.addLayer({ id: "fl-pin-labels", type: "symbol", source: "fl-pins", minzoom: 10.8,
-      layout: {
-        "text-field": ["get", "title"], "text-font": FONT, "text-size": 12.5,
-        "text-offset": [0, 1.25], "text-anchor": "top", "text-max-width": 11, "text-optional": true,
-      },
+      layout: { "text-field": ["get", "title"], "text-font": FONT, "text-size": 12.5,
+        "text-offset": [0, 1.25], "text-anchor": "top", "text-max-width": 11, "text-optional": true },
       paint: { "text-color": "#2a2a30", "text-halo-color": "#ffffff", "text-halo-width": 1.6 } });
+  }
 
-    // interaction
+  _wireEvents() {
+    const m = this.map;
     for (const layer of ["fl-pins", "fl-line", "fl-area"]) {
       m.on("mousemove", layer, (e) => {
         const f = e.features[0];
@@ -141,14 +195,24 @@ export class MapLibreView {
       });
       m.on("click", layer, (e) => this._emit("select", e.features[0].properties.slug));
     }
-    this._applyData();
-    window.__flMap = m; // handy for poking at the map from the browser console
+    // Metro line names on hover
+    for (const layer of ["ctx-rail", "ctx-rail-under"]) {
+      if (!m.getLayer(layer) || m.getLayer(layer).source !== "ctx-metro") continue;
+      m.on("mousemove", layer, (e) => {
+        if (this.hovered) return; // projects win
+        const pr = e.features[0].properties;
+        this.tooltip.setLngLat(e.lngLat).setHTML(`${escapeHtml(pr.name)}<small>Metro Rail${pr.underground ? " · underground" : ""}</small>`).addTo(m);
+      });
+      m.on("mouseleave", layer, () => { if (!this.hovered) this.tooltip.remove(); });
+    }
   }
 
   // ------------------------------------------------------------ public API
   setData({ projects, shapes, structures }) {
     this.data = { projects, shapes, structures };
-    if (this.map.isStyleLoaded() && this.map.getSource("fl-pins")) this._applyData();
+    // Our sources exist once the map has loaded; isStyleLoaded() can briefly report false
+    // while tiles stream in, so check for the source itself instead.
+    if (this.map.getSource("fl-pins")) { this._applyData(); this._applyFilters(); }
   }
 
   _applyData() {
@@ -174,28 +238,71 @@ export class MapLibreView {
     this._emit("mode", mode);
   }
 
-  setFilter(statuses) {
-    const list = [...statuses];
-    const statusFilter = ["in", ["get", "status"], ["literal", list]];
-    this.map.setFilter("fl-pins", statusFilter);
-    this.map.setFilter("fl-pin-labels", statusFilter);
-    this.map.setFilter("fl-line", ["all", ["==", ["geometry-type"], "LineString"], statusFilter]);
-    this.map.setFilter("fl-line-casing", ["all", ["==", ["geometry-type"], "LineString"], statusFilter]);
-    this.map.setFilter("fl-area", ["all", ["==", ["geometry-type"], "Polygon"], statusFilter]);
-    const slugs = this.data.projects.filter((p) => statuses.has(p.status)).map((p) => p.slug);
-    this.map.setFilter("fl-structures", ["in", ["get", "slug"], ["literal", slugs]]);
+  setFilter(statuses) { this.statuses = new Set(statuses); this._applyFilters(); }
+
+  // Spotlight one project (others fade to ghosts), or pass null to show all equally.
+  setSelected(slug) { this.selected = slug || null; this._applyFilters(); }
+
+  _applyFilters() {
+    const m = this.map;
+    if (!m.getLayer("fl-pins")) return;
+    const sel = this.selected;
+    const statusOk = this.statuses ? ["in", ["get", "status"], ["literal", [...this.statuses]]] : ["==", 1, 1];
+    const isSel = ["==", ["get", "slug"], sel || ""];
+    const isLine = ["==", ["geometry-type"], "LineString"];
+    const hover = (a, b) => ["case", ["boolean", ["feature-state", "hover"], false], a, b];
+    const ghost = (full) => (sel ? ["case", isSel, full, GHOST] : full);
+
+    // a spotlighted project stays visible even if its status is filtered out
+    const visible = sel ? ["any", isSel, statusOk] : statusOk;
+    m.setFilter("fl-pins", visible);
+    m.setFilter("fl-pin-labels", visible);
+    m.setFilter("fl-line", ["all", isLine, visible]);
+    m.setFilter("fl-line-casing", ["all", isLine, visible]);
+    m.setFilter("fl-area", ["all", ["==", ["geometry-type"], "Polygon"], visible]);
+    m.setFilter("fl-line-glow", ["all", isLine, isSel]);
+    m.setFilter("fl-pin-halo", isSel);
+
+    const okSlugs = this.data.projects
+      .filter((p) => (sel ? p.slug === sel : !this.statuses || this.statuses.has(p.status)))
+      .map((p) => p.slug);
+    m.setFilter("fl-structures", ["in", ["get", "slug"], ["literal", okSlugs]]);
+
+    m.setPaintProperty("fl-line", "line-opacity", ghost(0.95));
+    m.setPaintProperty("fl-line-casing", "line-opacity", ghost(1));
+    m.setPaintProperty("fl-line", "line-width", ["interpolate", ["linear"], ["zoom"],
+      10, sel ? ["case", isSel, 6, 2.5] : hover(5, 3.2), 16, sel ? ["case", isSel, 12, 6] : hover(11, 8)]);
+    m.setPaintProperty("fl-area", "fill-opacity", sel ? ["case", isSel, 0.32, 0.04] : hover(0.28, 0.14));
+    m.setPaintProperty("fl-pins", "circle-opacity", ghost(1));
+    m.setPaintProperty("fl-pins", "circle-stroke-opacity", ghost(1));
+    m.setPaintProperty("fl-pins", "circle-radius", sel ? ["case", isSel, 10, hover(8, 6)] : hover(10, 7));
+    m.setPaintProperty("fl-pin-labels", "text-opacity", ghost(1));
+    this._pulse(!!sel);
+  }
+
+  _pulse(on) {
+    cancelAnimationFrame(this._pulseRaf);
+    if (!on) return;
+    const tick = (t) => {
+      const k = (Math.sin(t / 420) + 1) / 2; // 0..1
+      this.map.setPaintProperty("fl-pin-halo", "circle-radius", 14 + k * 12);
+      this.map.setPaintProperty("fl-pin-halo", "circle-opacity", 0.35 - k * 0.25);
+      this._pulseRaf = requestAnimationFrame(tick);
+    };
+    this._pulseRaf = requestAnimationFrame(tick);
   }
 
   // Turn a context layer ("rail" | "bike") on or off.
   setContextLayer(name, visible) {
-    const id = "ctx-" + name;
-    if (this.map.getLayer(id)) this.map.setLayoutProperty(id, "visibility", visible ? "visible" : "none");
-  }
-
-  // Move the camera to an explicit view (used by story chapters).
-  flyToCamera({ center, zoom, pitch = 60, bearing = 0 }, { duration = 2400 } = {}) {
-    if (pitch > 0 && this.mode !== "3d") this.setMode("3d", { animate: false });
-    this.map.flyTo({ center, zoom, pitch, bearing, padding: this.padding, duration, essential: true, curve: 1.2 });
+    this.context[name] = visible;
+    const src = name === "bike" ? "ctx-bike" : null;
+    if (visible && src && this._lazy?.[src]) {
+      this.map.getSource(src).setData(this._lazy[src]);
+      delete this._lazy[src];
+    }
+    const ids = name === "rail" ? ["ctx-rail-casing", "ctx-rail-under", "ctx-rail", "ctx-stations", "ctx-station-labels"]
+      : ["ctx-bike", "ctx-bike-lane"];
+    for (const id of ids) if (this.map.getLayer(id)) this.map.setLayoutProperty(id, "visibility", visible ? "visible" : "none");
   }
 
   setPadding(padding) { this.padding = { ...this.padding, ...padding }; }
@@ -223,6 +330,12 @@ export class MapLibreView {
       target = { center: cam.center, zoom: cam.zoom };
     }
     this.map.flyTo({ ...target, ...(is3d ? VIEW_3D : { pitch: 0, bearing: 0 }), padding: this.padding, duration, essential: true });
+  }
+
+  // Move the camera to an explicit view (used by story chapters).
+  flyToCamera({ center, zoom, pitch = 60, bearing = 0 }, { duration = 2400 } = {}) {
+    if (pitch > 0 && this.mode !== "3d") this.setMode("3d", { animate: false });
+    this.map.flyTo({ center, zoom, pitch, bearing, padding: this.padding, duration, essential: true, curve: 1.2 });
   }
 
   // Ride the camera along a project's line in 3D. Any drag/scroll stops it.

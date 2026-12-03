@@ -63,6 +63,7 @@ const view = createMapView($("#map"), { mode: "3d" });
 await view.ready;
 view.setData({ projects, shapes, structures });
 view.setPadding({ top: 60, right: 60, bottom: 60, left: 60 });
+view.setSelected(p.slug);
 view.focus(p.slug, { duration: 2600 });
 view.on("select", (s) => { if (s !== p.slug) location.href = `project.html?p=${encodeURIComponent(s)}`; });
 view.on("flight", (on) => $("#fly-hint").classList.toggle("show", on));

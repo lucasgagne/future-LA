@@ -16,5 +16,6 @@ export const STRUCTURE_COLORS = {
 // Context layers (existing Metro rail, bike paths).
 export const CONTEXT_COLORS = {
   rail: "#5b4bc4",
-  bike: "#12a4b6",
+  bike: "#0f9aab",     // off-street paths + protected lanes
+  bikeLane: "#4fb8c6", // painted lanes
 };

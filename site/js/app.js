@@ -25,7 +25,13 @@ view.on("flight", (on) => $("#fly-hint").classList.toggle("show", on));
 view.on("mode", (mode) => document.querySelectorAll(".mode-toggle button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode)));
 
 document.querySelectorAll(".mode-toggle button").forEach((b) => b.addEventListener("click", () => view.setMode(b.dataset.mode)));
-document.querySelectorAll(".layers-box input").forEach((box) => box.addEventListener("change", () => view.setContextLayer(box.dataset.layer, box.checked)));
+document.querySelectorAll(".layers-box input").forEach((box) => box.addEventListener("change", () => {
+  view.setContextLayer(box.dataset.layer, box.checked);
+  const rail = $('[data-layer="rail"]').checked, bike = $('[data-layer="bike"]').checked;
+  const hint = [rail && "Dashed = underground", bike && "Thin = painted lanes"].filter(Boolean).join(" · ");
+  $("#layer-hint").hidden = !hint;
+  $("#layer-hint").textContent = hint;
+}));
 
 // ---------------------------------------------------------------- legend + filter chips
 $("#legend").innerHTML = STATUS_ORDER.map((s) => `<div><span class="dot ${s}"></span>${esc(site.statuses[s])}</div>`).join("");
@@ -92,6 +98,7 @@ function select(slug) {
   $("#panel").classList.add("open");
   const narrow = window.innerWidth <= 820;
   view.setPadding(narrow ? { right: 40, bottom: $("#panel").offsetHeight + 20 } : { right: PANEL_WIDTH, bottom: 40 });
+  view.setSelected(slug);
   view.focus(slug);
   $("#fly")?.addEventListener("click", () => view.flyRoute(slug));
   renderList();
@@ -100,6 +107,7 @@ function select(slug) {
 $("#panel-close").addEventListener("click", () => {
   $("#panel").classList.remove("open");
   selected = null;
+  view.setSelected(null);
   history.replaceState(null, "", location.pathname);
   view.setPadding({ right: 40, bottom: 40 });
   renderList();

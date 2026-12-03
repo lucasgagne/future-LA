@@ -205,8 +205,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .layers-box label { display: flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; }
 .layers-box input { margin: 0; accent-color: var(--text); }
 .swatch { width: 16px; height: 4px; border-radius: 2px; display: inline-block; }
-.swatch.rail { background: #5b4bc4; }
-.swatch.bike { background: #12a4b6; }
+.swatch.rail { background: linear-gradient(90deg, #0072bc 0 25%, #e3131b 25% 50%, #f7b618 50% 75%, #a05da5 75%); }
+.swatch.bike { background: #0f9aab; }
+.layers-box .hint { font-size: 11px; color: var(--muted); max-width: 170px; line-height: 1.35; }
 
 /* ---------------------------------------------------------------- scroll story (project pages with chapters) */
 body.has-story .project-hero {

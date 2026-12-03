@@ -69,9 +69,15 @@ text  = """Markdown text for this step."""
 
 `build.py` works out each camera (position and heading along the route) in Python.
 
-## Map layers
+## Map layers (Metro + bikes)
 
-The **Existing** box on the map toggles Metro rail (subway dashed where underground) and off-street bike paths. They're drawn from OpenStreetMap data already in the basemap, so there's nothing to download or keep updated.
+The **Existing** box on the map toggles Metro Rail (official line colors, dashed where underground, station dots) and the bike network (thick = off-street paths and protected lanes, thin = painted lanes). The data comes from OpenStreetMap. Download or refresh it with:
+
+```bash
+python3 scripts/fetch_layers.py
+```
+
+This takes a minute or two and writes `site/data/layers/`. Re-run it every few months to pick up new lines. If the files are missing, the map falls back to the basemap's built-in rail and bike lines, which only appear when zoomed in.
 
 ## Your name, tagline, About page
 
