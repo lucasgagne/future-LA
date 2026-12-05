@@ -1,7 +1,7 @@
 # Site-wide settings. Edit freely, then save — the site rebuilds itself.
 
 title   = "Future of LA"
-author  = "Your Name"          # ← put your name here
+author  = "Lucas G"          # ← put your name here
 tagline = "Projects reshaping Los Angeles — the ones being built, the ones being planned, and a few of my own."
 
 # The About page. Markdown works here (between the triple quotes).
@@ -12,3 +12,12 @@ This site tracks real projects that are under construction or in planning, along
 
 *Status info for real projects comes from public sources linked on each project page. Check those sources for the latest.*
 """
+
+# ---- Hide projects (quick A/B toggles) ---------------------------------------
+# Hidden projects disappear from the map, the Projects page and prev/next links.
+# Their files stay untouched; empty the list to bring them back.
+hide = [
+  "rahabilitation-centers",        # file names, without .md
+]
+hide_statuses = []                 # e.g. ["construction"]; options: built, construction, planned, idea
+# Tip: files whose names start with _ (like _template.md) are always skipped.

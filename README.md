@@ -53,6 +53,10 @@ geometry = "my-route.geojson"
 
 Add an `[elevated]` section to raise a line into a 3D deck on pillars (see `olympic-skyway.md`). `build.py` computes the deck from the line.
 
+## Proposed towers (massing)
+
+Add a `[massing]` section to a project with a route line, and `build.py` lines the route with simple tower blocks (a podium plus a tower) in 3D view. You set the height range, spacing and setback, list stretches that already have towers (`[[massing.existing]]`, where only some gaps get filled), and place standout towers (`[[massing.landmark]]`). See `wilshire-corridor-buildup.md` for a commented example. Tower colors are in `site/js/map/colors.js`.
+
 ## Scroll stories (chapters)
 
 Give a project `[[chapters]]` blocks and its page becomes a scroll tour: the map stays fixed beside the text and flies to each chapter as you reach it. See `olympic-skyway.md` for a full example. Each chapter places the camera with one of:

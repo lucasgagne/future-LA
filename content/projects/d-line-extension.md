@@ -4,7 +4,7 @@ status   = "construction"
 category = "Transit"
 summary  = "Extending the subway about nine miles west under Wilshire Blvd from Koreatown to Westwood."
 year     = "2026–2027"
-location = [-118.4170, 34.0592]   # [longitude, latitude], Century City station area
+location = [-118.444435, 34.058663]   # [longitude, latitude], Century City station area
 links = [
   { label = "Metro project page", url = "https://www.metro.net/projects/westside/" },
   { label = "Streetsblog LA: Section 1 opening date", url = "https://la.streetsblog.org/2026/02/26/metro-d-line-subway-extension-will-open-friday-may-8" },
