@@ -416,8 +416,21 @@ def build(verbose: bool = True) -> bool:
 
     projects, shapes, structures, errors = [], [], [], []
 
+    # Hide lists from content/site.toml: quick A/B toggles without touching project files.
+    hide = set(site_cfg.get("hide", []))
+    hide_statuses = set(site_cfg.get("hide_statuses", []))
+    all_slugs = {f.stem for f in PROJECTS_DIR.glob("*.md")}
+    for name in sorted(hide - all_slugs):
+        print(f"   ! site.toml hide: no project file named '{name}.md' (typo?)", file=sys.stderr)
+    for st in sorted(hide_statuses - set(STATUSES)):
+        print(f"   ! site.toml hide_statuses: '{st}' isn't a status ({', '.join(STATUSES)})", file=sys.stderr)
+    hidden = 0
+
     for path in sorted(PROJECTS_DIR.glob("*.md")):
         slug = path.stem
+        if slug.startswith("_") or slug in hide:  # _files (templates, scratch) are never published
+            hidden += slug in hide
+            continue
         try:
             meta, body = split_front_matter(path.read_text(encoding="utf-8"), path)
             if meta.get("draft"):
@@ -427,6 +440,9 @@ def build(verbose: bool = True) -> bool:
             status = meta.get("status", "planned")
             if status not in STATUSES:
                 raise ContentError(f"{path.name}: status must be one of {', '.join(STATUSES)} (got '{status}')")
+            if status in hide_statuses:
+                hidden += 1
+                continue
 
             feats = load_geometry(meta["geometry"], path.name) if meta.get("geometry") else []
             all_pts = [p for f in feats for p in iter_coords(f["geometry"])]
@@ -507,7 +523,7 @@ def build(verbose: bool = True) -> bool:
     (DATA_OUT / "shapes.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": shapes}))
     (DATA_OUT / "structures.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": structures}))
     if verbose:
-        print(f"✓ Built {len(projects)} projects, {len(shapes)} shapes, {len(structures)} 3D pieces "
+        print(f"✓ Built {len(projects)} projects ({hidden} hidden), {len(shapes)} shapes, {len(structures)} 3D pieces "
               f"→ site/data/  ({time.strftime('%H:%M:%S')})")
     return True
 

@@ -131,7 +131,7 @@ The rest of the city of LA will see reduced traffic and maintain their surburban
 
 ## Why Wilshire
 
-Wilshire Blvd runs East<->West along LA's most notable and densely populated neighborhoods. LA's only heavy rail line will follow the Blvd from DTLA to [Westwood Village near UCLA](project.html?p=d-line-extension). Wilshire Blvd in Westwood already contains a dense highrise strip called the "Wilshire Corridor". The Blvd runs through several already dense urban cores, from Santa Monica to Westwood, passing by Century City, through Miracle Mile, Koreatown, Westlake, and finally Downtown Los Angeles. \n
+Wilshire Blvd runs East<->West along LA's most notable and densely populated neighborhoods. LA's only heavy rail line will follow the Blvd from DTLA to [Westwood Village near UCLA](project.html?p=d-line-extension). Wilshire Blvd in Westwood already contains a dense highrise strip called the "Wilshire Corridor". The Blvd runs through several already dense urban cores, from Santa Monica to Westwood, passing by Century City, through Miracle Mile, Koreatown, Westlake, and finally Downtown Los Angeles. 
 
 Historically Los Angeles has continuously fought a battle between conservative "NIMBY's" who seek to maintain the status quo, and progressive urbanists who seeks to utilize the vast potential of the LA basin while serving several outstanding issues such as the housing affordability, inadequate public transportation, and homelessness services. 
 
