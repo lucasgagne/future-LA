@@ -230,6 +230,122 @@ def elevated_structures(slug: str, coords, cfg: dict) -> list[dict]:
     return feats
 
 
+# ---------------------------------------------------------------- massing (proposed towers along a line)
+
+def massing_structures(slug: str, coords, cfg: dict, owner: str) -> list[dict]:
+    """Line a route with simple tower blocks: a low podium plus a tower on top.
+
+    Settings (all optional) come from the project's [massing] section. See the
+    Wilshire project file for a commented example. Uses a fixed random seed per
+    project, so the same settings always produce the same skyline.
+    """
+    import random
+    rng = random.Random(slug)
+
+    proj = LocalProjection(*coords[0])
+    pts = [proj.fwd(p) for p in coords]
+    pts = [p for i, p in enumerate(pts) if i == 0 or math.dist(p, pts[i - 1]) > 0.05]
+    cum = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        cum.append(cum[-1] + math.dist(a, b))
+    total = cum[-1]
+
+    def along_of(lnglat):
+        return snap_to_line(coords, lnglat)[0]
+
+    def frame(d):
+        """Point and unit direction of the route at distance d."""
+        d = max(0.0, min(total, d))
+        i = next((k for k in range(1, len(cum)) if cum[k] >= d), len(cum) - 1)
+        a, b = pts[i - 1], pts[i]
+        seg = math.dist(a, b) or 1e-9
+        f = (d - cum[i - 1]) / seg
+        return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f), ((b[0] - a[0]) / seg, (b[1] - a[1]) / seg)
+
+    start, end = 0.0, total
+    if "between" in cfg:
+        start, end = sorted(along_of(p) for p in cfg["between"])
+
+    spacing = float(cfg.get("spacing_m", 75))
+    setback = float(cfg.get("setback_m", 32))
+    story = float(cfg.get("story_m", 3.5))
+    lo, hi = cfg.get("stories", [15, 25])
+    tw, td = cfg.get("tower_m", [24, 24])        # along street, deep
+    pw, pd = cfg.get("podium_m", [40, 34])
+    podium_h = float(cfg.get("podium_height_m", 12))
+    sides = {"both": (1, -1), "north": ("north",), "south": ("south",)}.get(cfg.get("sides", "both"), (1, -1))
+
+    existing = [(proj.fwd(z["near"]), float(z.get("radius_m", 600)), float(z.get("fill", 0.3)))
+                for z in cfg.get("existing", [])]
+    landmarks = []
+    for lm in cfg.get("landmark", []):
+        if "near" not in lm:
+            raise ContentError(f"{owner}: each [[massing.landmark]] needs near = [lng, lat]")
+        landmarks.append({**lm, "d": along_of(lm["near"])})
+
+    feats = []
+
+    def rect(center, t, n, half_along, half_deep):
+        c = center
+        corners = [(c[0] + t[0] * sa * half_along + n[0] * sd * half_deep,
+                    c[1] + t[1] * sa * half_along + n[1] * sd * half_deep)
+                   for sa, sd in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]
+        return [proj.inv(q) for q in corners]
+
+    def add(ring, kind, base, top):
+        feats.append({"type": "Feature",
+                      "properties": {"slug": slug, "kind": kind, "base": round(base, 1), "height": round(top, 1)},
+                      "geometry": {"type": "Polygon", "coordinates": [ring]}})
+
+    def side_sign(n, side):
+        if side in (1, -1):
+            return side
+        north_is_left = n[1] > 0
+        return 1 if (side == "north") == north_is_left else -1
+
+    def building(d, side, height, kind="tower", scale=1.0, jitter=True):
+        c, t = frame(d)
+        n = (-t[1], t[0])                      # left of the line's direction
+        s = side_sign(n, side)
+        off = setback + (rng.uniform(-4, 4) if jitter else 0)
+        center = (c[0] + n[0] * s * off, c[1] + n[1] * s * off)
+        if podium_h > 0:
+            add(rect(center, t, n, pw * scale / 2, pd * scale / 2), "podium", 0, podium_h)
+        if kind == "landmark":
+            add(rect(center, t, n, tw * scale / 2, td * scale / 2), "landmark", podium_h, height * 0.86)
+            add(rect(center, t, n, tw * scale * 0.34, td * scale * 0.34), "crown", height * 0.86, height)
+        else:
+            add(rect(center, t, n, tw * scale / 2, td * scale / 2), "tower", podium_h, height)
+        return s
+
+    # landmarks first; regular towers keep their distance from them
+    taken = []
+    for lm in landmarks:
+        h = float(lm.get("stories", 42)) * story
+        s = building(lm["d"], lm.get("side", "north"), h, kind="landmark", scale=float(lm.get("scale", 1.35)), jitter=False)
+        taken.append((lm["d"], s))
+
+    d = start + spacing / 2
+    while d < end:
+        for side in sides:
+            dd = d + rng.uniform(-10, 10)
+            c, t = frame(dd)
+            n = (-t[1], t[0])
+            s = side_sign(n, side)
+            if any(abs(dd - ld) < spacing * 0.9 and s == ls for ld, ls in taken):
+                continue
+            # stretches that already have towers: only fill some of the gaps
+            keep = 1.0
+            for zc, zr, zf in existing:
+                if math.dist(c, zc) < zr:
+                    keep = min(keep, zf)
+            if rng.random() > keep:
+                continue
+            building(dd, side, rng.randint(int(lo), int(hi)) * story)
+        d += spacing
+    return feats
+
+
 # ---------------------------------------------------------------- story chapters
 
 def snap_to_line(coords, point):
@@ -336,6 +452,8 @@ def build(verbose: bool = True) -> bool:
                     length_m += line_length_m(line)
                     if meta.get("elevated"):
                         structures.extend(elevated_structures(slug, line, meta["elevated"]))
+                    if meta.get("massing") and line is main_line:
+                        structures.extend(massing_structures(slug, line, meta["massing"], path.name))
 
             chapters = []
             for i, ch in enumerate(meta.get("chapters", [])):

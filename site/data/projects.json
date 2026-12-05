@@ -1,7 +1,7 @@
 {
  "site": {
   "title": "Future of LA",
-  "author": "Your Name",
+  "author": "Lucas G",
   "tagline": "Projects reshaping Los Angeles \u2014 the ones being built, the ones being planned, and a few of my own.",
   "about_md": "I'm fascinated by how Los Angeles could work better: how people move, where the city grows, and what it could look like in 20 years.\n\nThis site tracks real projects that are under construction or in planning, alongside my own proposals. Projects marked **My idea** are concepts I've designed myself and aren't official plans.\n\n*Status info for real projects comes from public sources linked on each project page. Check those sources for the latest.*\n",
   "statuses": {
@@ -120,6 +120,330 @@
    "body_md": "> **Draft:** a starting outline. Rewrite it in your own words.\n\n## The idea\n\nA continuous, grade-separated e-bike and scooter highway running above Olympic Boulevard, all the way from the **LA River** in the east to the **Santa Monica beach path** in the west. No cross traffic, no car doors, no stoplights.\n\n## Why Olympic\n\n- It runs east\u2013west for the whole basin, linking the Arts District, Downtown, Koreatown, Mid-City, Century City and Santa Monica.\n- It's wide enough that support columns could sit in the median.\n- It runs roughly parallel to the I-10 and the D Line, so it fills a different gap: short and medium trips that are too long to walk but don't need a train.\n\n## Design notes\n\n- **Deck:** about 8 m wide, two lanes each way, about 7 m above the street (clear of trucks and buses).\n- **Supports:** single columns in the median, about every 80 m.\n- **Access:** ramps or lifts at major crossings and Metro stations.\n- **Ends:** connects to the LA River Path in the east and drops down to the beach bike path near the Santa Monica Pier in the west.\n\n## Open questions\n\n- Where do on/off ramps go, and how many?\n- Shade, lighting and wind exposure.\n- Cost, phasing, and which segment gets built first.\n"
   },
   {
+   "slug": "downtown-westlake-revitalization",
+   "title": "Downtown Westlake Revitalization",
+   "status": "idea",
+   "status_label": "My idea",
+   "category": "Urbanization",
+   "summary": "Although not an individual project, I believe a priority for LA should be to concentrate density along the Wilshire Corridor in order to increase housing and walkability through utlization of the city's only heavy rail line and connecting several already-built-disconnected urban cores (Santa Monica, Westwood/ Wilshire Corridor, Century City, Koreatown, DTLA).\n\n",
+   "year": "2065\u20132100",
+   "location": [
+    -118.3444,
+    34.0625
+   ],
+   "bbox": [
+    -118.50122,
+    34.01681,
+    -118.256,
+    34.06727
+   ],
+   "length_km": 25.25,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "icon": "",
+   "links": [],
+   "order": 100,
+   "chapters": [
+    {
+     "title": "Westwood to Downtown",
+     "text_md": "A continuous wall of mid-rise housing along Wilshire, from Westwood to Downtown, built on top of the city's only heavy rail line.\n",
+     "camera": {
+      "zoom": 12.7,
+      "pitch": 74.0,
+      "bearing": 80.0,
+      "center": [
+       -118.395,
+       34.07
+      ]
+     }
+    },
+    {
+     "title": "Miracle Mile",
+     "text_md": "A standout tower marks the La Brea station, one of the new D Line stops.\n",
+     "camera": {
+      "zoom": 15.4,
+      "pitch": 62.0,
+      "bearing": 91.4,
+      "center": [
+       -118.3480051,
+       34.0623239
+      ]
+     }
+    },
+    {
+     "title": "Koreatown",
+     "text_md": "Koreatown is already dense. New towers fill the gaps instead of replacing what's there.\n",
+     "camera": {
+      "zoom": 15.2,
+      "pitch": 62.0,
+      "bearing": 90.1,
+      "center": [
+       -118.3089,
+       34.0617024
+      ]
+     }
+    },
+    {
+     "title": "Into Downtown",
+     "text_md": "Past MacArthur Park, the corridor meets the Downtown skyline.\n",
+     "camera": {
+      "zoom": 14.8,
+      "pitch": 62.0,
+      "bearing": 111.4,
+      "center": [
+       -118.2790009,
+       34.0595975
+      ]
+     }
+    }
+   ],
+   "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nThe Wilshire Blvd connects some of LA's most interesting and desirable neighborhoods along a 15.8 mile strip. By focusing development and density along the BLVD, LA can mimic Saudi Arabia's \"The Line\" concept, building a narrow metropolis withing the city of LA. By focusing density, housing, retail, and jobs along a single strip that is connected by bus lane, 2-lane car access, and the heavy rail D-line, LA can create an extended walkable, connected neighborhood that spans the entire length of the LA basin. \n\nThe corridor would be walkable allowing the city to add much needed additional housing units, without needing to accomidate additional cars. The resulting skyline would be a long continous strip of medium-high skyscrapers that connect the already urbanized cores of Santa Monica, Century City, Miracle Mile, Koreatown, and DTLA. \n\nAlong the D line, the city can build tourism-focused transit to other attractions and hotels. Additional housing will also connect locals to Santa Monica, Centruy City and DTLA where much of the cities commercial offices presently sit. By concentrating additional population along the line, retail and commercial buildings are incentivised to build along the line which feeds into the snowball effect of a continuos convenient strip.\n\nThe rest of the city of LA will see reduced traffic and maintain their surburban spraweled neighborhood lifestyle. Housing values will increase as owning an entire SFH in a dense city becomes a premium, while rental prices stay balanced along with the additional housing supply. Even if rental prices increase outside of the strip- the additional supply will provide a solution for displaced locals. \n\n\n## Why Wilshire\n\nWilshire Blvd runs East<->West along LA's most notable and densely populated neighborhoods. LA's only heavy rail line will follow the Blvd from DTLA to [Westwood Village near UCLA](project.html?p=d-line-extension). Wilshire Blvd in Westwood already contains a dense highrise strip called the \"Wilshire Corridor\". The Blvd runs through several already dense urban cores, from Santa Monica to Westwood, passing by Century City, through Miracle Mile, Koreatown, Westlake, and finally Downtown Los Angeles. \\n\n\nHistorically Los Angeles has continuously fought a battle between conservative \"NIMBY's\" who seek to maintain the status quo, and progressive urbanists who seeks to utilize the vast potential of the LA basin while serving several outstanding issues such as the housing affordability, inadequate public transportation, and homelessness services. \n\nThe solution I propose is to focus the urbanization of Los Angeles, including additional housing projects, public transit, and tourism services, along the single street of Wilshire Blvd. This will work because a heavy rail is already underway along the Blvd, and the street connects or gets nearby the majority of LA's desirable neighborhoods, tourist attractions, and commercial job centers. Additionally, by concentrating efforts into a single strip, several different regions of the city will see benefit while allowing the rest of the city to maintain its status quo if they choose. \n\n## What it would look like\n![Wilshire Blvd Built-Up](images/built-up.png)  \nA long, continous set of highrises runing across the northern end of the LA basin. Several disconnected skyline cores would be connected forming one of the worlds most unique and interesting continuous skylines.  \n## What it would take\n\nUnfortunately, development projects in LA are mostly privately funded, and the reason the corridor has not been built is largely due to supply and demand economics. \\n\n\nHowever, the city of LA, Metro board, and BID (business improvment districts) can work together and pool funds in order to incentivise development. Like a snowball building size and momentum, the more we build along Wilshire the more benefit developers will see by adding to the supply. \n \n\n## The Big Picture- Puzzle Pieces coming together.\n\nYou will notice with most of my ideas, I am seeking to provide pivotal pillars that will come together to for a cathedral of beautiy and possibility. \n\nThe Densified Wilshire Corridor will seamlessly benefit and advantage the housing crisis, walkability/transportation crisis, and provide a new life/access to Westlake/Macarthur Park neighborhood along with a struggling Downtown LA.\n"
+  },
+  {
+   "slug": "park-of-south-park",
+   "title": "Park of South Park",
+   "status": "idea",
+   "status_label": "My idea",
+   "category": "Urbanization",
+   "summary": "Although not an individual project, I believe a priority for LA should be to concentrate density along the Wilshire Corridor in order to increase housing and walkability through utlization of the city's only heavy rail line and connecting several already-built-disconnected urban cores (Santa Monica, Westwood/ Wilshire Corridor, Century City, Koreatown, DTLA).\n\n",
+   "year": "2065\u20132100",
+   "location": [
+    -118.3444,
+    34.0625
+   ],
+   "bbox": [
+    -118.50122,
+    34.01681,
+    -118.256,
+    34.06727
+   ],
+   "length_km": 25.25,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "icon": "",
+   "links": [],
+   "order": 100,
+   "chapters": [
+    {
+     "title": "Westwood to Downtown",
+     "text_md": "A continuous wall of mid-rise housing along Wilshire, from Westwood to Downtown, built on top of the city's only heavy rail line.\n",
+     "camera": {
+      "zoom": 12.7,
+      "pitch": 74.0,
+      "bearing": 80.0,
+      "center": [
+       -118.395,
+       34.07
+      ]
+     }
+    },
+    {
+     "title": "Miracle Mile",
+     "text_md": "A standout tower marks the La Brea station, one of the new D Line stops.\n",
+     "camera": {
+      "zoom": 15.4,
+      "pitch": 62.0,
+      "bearing": 91.4,
+      "center": [
+       -118.3480051,
+       34.0623239
+      ]
+     }
+    },
+    {
+     "title": "Koreatown",
+     "text_md": "Koreatown is already dense. New towers fill the gaps instead of replacing what's there.\n",
+     "camera": {
+      "zoom": 15.2,
+      "pitch": 62.0,
+      "bearing": 90.1,
+      "center": [
+       -118.3089,
+       34.0617024
+      ]
+     }
+    },
+    {
+     "title": "Into Downtown",
+     "text_md": "Past MacArthur Park, the corridor meets the Downtown skyline.\n",
+     "camera": {
+      "zoom": 14.8,
+      "pitch": 62.0,
+      "bearing": 111.4,
+      "center": [
+       -118.2790009,
+       34.0595975
+      ]
+     }
+    }
+   ],
+   "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nThe Wilshire Blvd connects some of LA's most interesting and desirable neighborhoods along a 15.8 mile strip. By focusing development and density along the BLVD, LA can mimic Saudi Arabia's \"The Line\" concept, building a narrow metropolis withing the city of LA. By focusing density, housing, retail, and jobs along a single strip that is connected by bus lane, 2-lane car access, and the heavy rail D-line, LA can create an extended walkable, connected neighborhood that spans the entire length of the LA basin. \n\nThe corridor would be walkable allowing the city to add much needed additional housing units, without needing to accomidate additional cars. The resulting skyline would be a long continous strip of medium-high skyscrapers that connect the already urbanized cores of Santa Monica, Century City, Miracle Mile, Koreatown, and DTLA. \n\nAlong the D line, the city can build tourism-focused transit to other attractions and hotels. Additional housing will also connect locals to Santa Monica, Centruy City and DTLA where much of the cities commercial offices presently sit. By concentrating additional population along the line, retail and commercial buildings are incentivised to build along the line which feeds into the snowball effect of a continuos convenient strip.\n\nThe rest of the city of LA will see reduced traffic and maintain their surburban spraweled neighborhood lifestyle. Housing values will increase as owning an entire SFH in a dense city becomes a premium, while rental prices stay balanced along with the additional housing supply. Even if rental prices increase outside of the strip- the additional supply will provide a solution for displaced locals. \n\n\n## Why Wilshire\n\nWilshire Blvd runs East<->West along LA's most notable and densely populated neighborhoods. LA's only heavy rail line will follow the Blvd from DTLA to [Westwood Village near UCLA](project.html?p=d-line-extension). Wilshire Blvd in Westwood already contains a dense highrise strip called the \"Wilshire Corridor\". The Blvd runs through several already dense urban cores, from Santa Monica to Westwood, passing by Century City, through Miracle Mile, Koreatown, Westlake, and finally Downtown Los Angeles. \\n\n\nHistorically Los Angeles has continuously fought a battle between conservative \"NIMBY's\" who seek to maintain the status quo, and progressive urbanists who seeks to utilize the vast potential of the LA basin while serving several outstanding issues such as the housing affordability, inadequate public transportation, and homelessness services. \n\nThe solution I propose is to focus the urbanization of Los Angeles, including additional housing projects, public transit, and tourism services, along the single street of Wilshire Blvd. This will work because a heavy rail is already underway along the Blvd, and the street connects or gets nearby the majority of LA's desirable neighborhoods, tourist attractions, and commercial job centers. Additionally, by concentrating efforts into a single strip, several different regions of the city will see benefit while allowing the rest of the city to maintain its status quo if they choose. \n\n## What it would look like\n![Wilshire Blvd Built-Up](images/built-up.png)  \nA long, continous set of highrises runing across the northern end of the LA basin. Several disconnected skyline cores would be connected forming one of the worlds most unique and interesting continuous skylines.  \n## What it would take\n\nUnfortunately, development projects in LA are mostly privately funded, and the reason the corridor has not been built is largely due to supply and demand economics. \\n\n\nHowever, the city of LA, Metro board, and BID (business improvment districts) can work together and pool funds in order to incentivise development. Like a snowball building size and momentum, the more we build along Wilshire the more benefit developers will see by adding to the supply. \n \n\n## The Big Picture- Puzzle Pieces coming together.\n\nYou will notice with most of my ideas, I am seeking to provide pivotal pillars that will come together to for a cathedral of beautiy and possibility. \n\nThe Densified Wilshire Corridor will seamlessly benefit and advantage the housing crisis, walkability/transportation crisis, and provide a new life/access to Westlake/Macarthur Park neighborhood along with a struggling Downtown LA.\n"
+  },
+  {
+   "slug": "rahabilitation-centers",
+   "title": "Rehabilitation Centers",
+   "status": "idea",
+   "status_label": "My idea",
+   "category": "Urbanization",
+   "summary": "Although not an individual project, I believe a priority for LA should be to concentrate density along the Wilshire Corridor in order to increase housing and walkability through utlization of the city's only heavy rail line and connecting several already-built-disconnected urban cores (Santa Monica, Westwood/ Wilshire Corridor, Century City, Koreatown, DTLA).\n\n",
+   "year": "2065\u20132100",
+   "location": [
+    -118.3444,
+    34.0625
+   ],
+   "bbox": [
+    -118.50122,
+    34.01681,
+    -118.256,
+    34.06727
+   ],
+   "length_km": 25.25,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "icon": "",
+   "links": [],
+   "order": 100,
+   "chapters": [
+    {
+     "title": "Westwood to Downtown",
+     "text_md": "A continuous wall of mid-rise housing along Wilshire, from Westwood to Downtown, built on top of the city's only heavy rail line.\n",
+     "camera": {
+      "zoom": 12.7,
+      "pitch": 74.0,
+      "bearing": 80.0,
+      "center": [
+       -118.395,
+       34.07
+      ]
+     }
+    },
+    {
+     "title": "Miracle Mile",
+     "text_md": "A standout tower marks the La Brea station, one of the new D Line stops.\n",
+     "camera": {
+      "zoom": 15.4,
+      "pitch": 62.0,
+      "bearing": 91.4,
+      "center": [
+       -118.3480051,
+       34.0623239
+      ]
+     }
+    },
+    {
+     "title": "Koreatown",
+     "text_md": "Koreatown is already dense. New towers fill the gaps instead of replacing what's there.\n",
+     "camera": {
+      "zoom": 15.2,
+      "pitch": 62.0,
+      "bearing": 90.1,
+      "center": [
+       -118.3089,
+       34.0617024
+      ]
+     }
+    },
+    {
+     "title": "Into Downtown",
+     "text_md": "Past MacArthur Park, the corridor meets the Downtown skyline.\n",
+     "camera": {
+      "zoom": 14.8,
+      "pitch": 62.0,
+      "bearing": 111.4,
+      "center": [
+       -118.2790009,
+       34.0595975
+      ]
+     }
+    }
+   ],
+   "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nThe Wilshire Blvd connects some of LA's most interesting and desirable neighborhoods along a 15.8 mile strip. By focusing development and density along the BLVD, LA can mimic Saudi Arabia's \"The Line\" concept, building a narrow metropolis withing the city of LA. By focusing density, housing, retail, and jobs along a single strip that is connected by bus lane, 2-lane car access, and the heavy rail D-line, LA can create an extended walkable, connected neighborhood that spans the entire length of the LA basin. \n\nThe corridor would be walkable allowing the city to add much needed additional housing units, without needing to accomidate additional cars. The resulting skyline would be a long continous strip of medium-high skyscrapers that connect the already urbanized cores of Santa Monica, Century City, Miracle Mile, Koreatown, and DTLA. \n\nAlong the D line, the city can build tourism-focused transit to other attractions and hotels. Additional housing will also connect locals to Santa Monica, Centruy City and DTLA where much of the cities commercial offices presently sit. By concentrating additional population along the line, retail and commercial buildings are incentivised to build along the line which feeds into the snowball effect of a continuos convenient strip.\n\nThe rest of the city of LA will see reduced traffic and maintain their surburban spraweled neighborhood lifestyle. Housing values will increase as owning an entire SFH in a dense city becomes a premium, while rental prices stay balanced along with the additional housing supply. Even if rental prices increase outside of the strip- the additional supply will provide a solution for displaced locals. \n\n\n## Why Wilshire\n\nWilshire Blvd runs East<->West along LA's most notable and densely populated neighborhoods. LA's only heavy rail line will follow the Blvd from DTLA to [Westwood Village near UCLA](project.html?p=d-line-extension). Wilshire Blvd in Westwood already contains a dense highrise strip called the \"Wilshire Corridor\". The Blvd runs through several already dense urban cores, from Santa Monica to Westwood, passing by Century City, through Miracle Mile, Koreatown, Westlake, and finally Downtown Los Angeles. \\n\n\nHistorically Los Angeles has continuously fought a battle between conservative \"NIMBY's\" who seek to maintain the status quo, and progressive urbanists who seeks to utilize the vast potential of the LA basin while serving several outstanding issues such as the housing affordability, inadequate public transportation, and homelessness services. \n\nThe solution I propose is to focus the urbanization of Los Angeles, including additional housing projects, public transit, and tourism services, along the single street of Wilshire Blvd. This will work because a heavy rail is already underway along the Blvd, and the street connects or gets nearby the majority of LA's desirable neighborhoods, tourist attractions, and commercial job centers. Additionally, by concentrating efforts into a single strip, several different regions of the city will see benefit while allowing the rest of the city to maintain its status quo if they choose. \n\n## What it would look like\n![Wilshire Blvd Built-Up](images/built-up.png)  \nA long, continous set of highrises runing across the northern end of the LA basin. Several disconnected skyline cores would be connected forming one of the worlds most unique and interesting continuous skylines.  \n## What it would take\n\nUnfortunately, development projects in LA are mostly privately funded, and the reason the corridor has not been built is largely due to supply and demand economics. \\n\n\nHowever, the city of LA, Metro board, and BID (business improvment districts) can work together and pool funds in order to incentivise development. Like a snowball building size and momentum, the more we build along Wilshire the more benefit developers will see by adding to the supply. \n \n\n## The Big Picture- Puzzle Pieces coming together.\n\nYou will notice with most of my ideas, I am seeking to provide pivotal pillars that will come together to for a cathedral of beautiy and possibility. \n\nThe Densified Wilshire Corridor will seamlessly benefit and advantage the housing crisis, walkability/transportation crisis, and provide a new life/access to Westlake/Macarthur Park neighborhood along with a struggling Downtown LA.\n"
+  },
+  {
+   "slug": "wilshire-corridor-buildup",
+   "title": "Wilshire Corridor Buildup",
+   "status": "idea",
+   "status_label": "My idea",
+   "category": "Urbanization",
+   "summary": "Although not an individual project, I believe a priority for LA should be to concentrate density along the Wilshire Corridor in order to increase housing and walkability through utlization of the city's only heavy rail line and connecting several already-built-disconnected urban cores (Santa Monica, Westwood/ Wilshire Corridor, Century City, Koreatown, DTLA).\n\n",
+   "year": "2065\u20132100",
+   "location": [
+    -118.3444,
+    34.0625
+   ],
+   "bbox": [
+    -118.50122,
+    34.01681,
+    -118.256,
+    34.06727
+   ],
+   "length_km": 25.25,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "icon": "",
+   "links": [],
+   "order": 100,
+   "chapters": [
+    {
+     "title": "Westwood to Downtown",
+     "text_md": "A continuous wall of mid-rise housing along Wilshire, from Westwood to Downtown, built on top of the city's only heavy rail line.\n",
+     "camera": {
+      "zoom": 12.7,
+      "pitch": 74.0,
+      "bearing": 80.0,
+      "center": [
+       -118.395,
+       34.07
+      ]
+     }
+    },
+    {
+     "title": "Miracle Mile",
+     "text_md": "A standout tower marks the La Brea station, one of the new D Line stops.\n",
+     "camera": {
+      "zoom": 15.4,
+      "pitch": 62.0,
+      "bearing": 91.4,
+      "center": [
+       -118.3480051,
+       34.0623239
+      ]
+     }
+    },
+    {
+     "title": "Koreatown",
+     "text_md": "Koreatown is already dense. New towers fill the gaps instead of replacing what's there.\n",
+     "camera": {
+      "zoom": 15.2,
+      "pitch": 62.0,
+      "bearing": 90.1,
+      "center": [
+       -118.3089,
+       34.0617024
+      ]
+     }
+    },
+    {
+     "title": "Into Downtown",
+     "text_md": "Past MacArthur Park, the corridor meets the Downtown skyline.\n",
+     "camera": {
+      "zoom": 14.8,
+      "pitch": 62.0,
+      "bearing": 111.4,
+      "center": [
+       -118.2790009,
+       34.0595975
+      ]
+     }
+    }
+   ],
+   "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nThe Wilshire Blvd connects some of LA's most interesting and desirable neighborhoods along a 15.8 mile strip. By focusing development and density along the BLVD, LA can mimic Saudi Arabia's \"The Line\" concept, building a narrow metropolis withing the city of LA. By focusing density, housing, retail, and jobs along a single strip that is connected by bus lane, 2-lane car access, and the heavy rail D-line, LA can create an extended walkable, connected neighborhood that spans the entire length of the LA basin. \n\nThe corridor would be walkable allowing the city to add much needed additional housing units, without needing to accomidate additional cars. The resulting skyline would be a long continous strip of medium-high skyscrapers that connect the already urbanized cores of Santa Monica, Century City, Miracle Mile, Koreatown, and DTLA. \n\nAlong the D line, the city can build tourism-focused transit to other attractions and hotels. Additional housing will also connect locals to Santa Monica, Centruy City and DTLA where much of the cities commercial offices presently sit. By concentrating additional population along the line, retail and commercial buildings are incentivised to build along the line which feeds into the snowball effect of a continuos convenient strip.\n\nThe rest of the city of LA will see reduced traffic and maintain their surburban spraweled neighborhood lifestyle. Housing values will increase as owning an entire SFH in a dense city becomes a premium, while rental prices stay balanced along with the additional housing supply. Even if rental prices increase outside of the strip- the additional supply will provide a solution for displaced locals. \n\n\n## Why Wilshire\n\nWilshire Blvd runs East<->West along LA's most notable and densely populated neighborhoods. LA's only heavy rail line will follow the Blvd from DTLA to [Westwood Village near UCLA](project.html?p=d-line-extension). Wilshire Blvd in Westwood already contains a dense highrise strip called the \"Wilshire Corridor\". The Blvd runs through several already dense urban cores, from Santa Monica to Westwood, passing by Century City, through Miracle Mile, Koreatown, Westlake, and finally Downtown Los Angeles. \\n\n\nHistorically Los Angeles has continuously fought a battle between conservative \"NIMBY's\" who seek to maintain the status quo, and progressive urbanists who seeks to utilize the vast potential of the LA basin while serving several outstanding issues such as the housing affordability, inadequate public transportation, and homelessness services. \n\nThe solution I propose is to focus the urbanization of Los Angeles, including additional housing projects, public transit, and tourism services, along the single street of Wilshire Blvd. This will work because a heavy rail is already underway along the Blvd, and the street connects or gets nearby the majority of LA's desirable neighborhoods, tourist attractions, and commercial job centers. Additionally, by concentrating efforts into a single strip, several different regions of the city will see benefit while allowing the rest of the city to maintain its status quo if they choose. \n\n## What it would look like\n![Wilshire Blvd Built-Up](images/built-up.png)  \nA long, continous set of highrises runing across the northern end of the LA basin. Several disconnected skyline cores would be connected forming one of the worlds most unique and interesting continuous skylines.  \n## What it would take\n\nUnfortunately, development projects in LA are mostly privately funded, and the reason the corridor has not been built is largely due to supply and demand economics. \\n\n\nHowever, the city of LA, Metro board, and BID (business improvment districts) can work together and pool funds in order to incentivise development. Like a snowball building size and momentum, the more we build along Wilshire the more benefit developers will see by adding to the supply. \n \n\n## The Big Picture- Puzzle Pieces coming together.\n\nYou will notice with most of my ideas, I am seeking to provide pivotal pillars that will come together to for a cathedral of beautiy and possibility. \n\nThe Densified Wilshire Corridor will seamlessly benefit and advantage the housing crisis, walkability/transportation crisis, and provide a new life/access to Westlake/Macarthur Park neighborhood along with a struggling Downtown LA.\n"
+  },
+  {
    "slug": "east-sfv-light-rail",
    "title": "East San Fernando Valley Light Rail",
    "status": "construction",
@@ -227,14 +551,14 @@
    "summary": "Extending the subway about nine miles west under Wilshire Blvd from Koreatown to Westwood.",
    "year": "2026\u20132027",
    "location": [
-    -118.417,
-    34.0592
+    -118.444435,
+    34.058663
    ],
    "bbox": [
-    -118.417,
-    34.0592,
-    -118.417,
-    34.0592
+    -118.444435,
+    34.058663,
+    -118.444435,
+    34.058663
    ],
    "length_km": null,
    "elevated": false,
@@ -322,5 +646,5 @@
    "body_md": "New light rail serving southeast LA County: Artesia, Cerritos, Bellflower, Paramount, Downey, South Gate, Cudahy, Bell, Huntington Park and Vernon. The first segment runs to the A Line's Slauson station.\n\nThe project is in design, with early utility and freight-rail relocation work under way. Metro's estimated completion is 2035.\n"
   }
  ],
- "built_at": "2026-12-03 11:48:21"
+ "built_at": "2026-12-05 11:59:05"
 }

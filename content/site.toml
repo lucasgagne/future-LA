@@ -1,7 +1,7 @@
 # Site-wide settings. Edit freely, then save — the site rebuilds itself.
 
 title   = "Future of LA"
-author  = "Your Name"          # ← put your name here
+author  = "Lucas G"          # ← put your name here
 tagline = "Projects reshaping Los Angeles — the ones being built, the ones being planned, and a few of my own."
 
 # The About page. Markdown works here (between the triple quotes).

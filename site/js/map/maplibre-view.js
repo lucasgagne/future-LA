@@ -17,7 +17,7 @@ const statusColor = ["match", ["get", "status"],
   "#888"];
 
 export class MapLibreView {
-  constructor(container, { mode = "2d", interactive = true, initialView = LA_VIEW } = {}) {
+  constructor(container, { mode = "2d", interactive = true, initialView = LA_VIEW, cooperative = false } = {}) {
     this.mode = mode;
     this.handlers = {};
     this.data = { projects: [], shapes: empty(), structures: empty() };
@@ -34,6 +34,7 @@ export class MapLibreView {
       ...(mode === "3d" ? VIEW_3D : {}),
       maxPitch: 75,
       interactive,
+      cooperativeGestures: cooperative, // embedded maps: page scroll stays page scroll
       attributionControl: { compact: true },
     });
     this.map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
@@ -88,19 +89,20 @@ export class MapLibreView {
       // ~1 MB, so it's only downloaded the first time the bike layer is switched on
       m.addSource("ctx-bike", { type: "geojson", data: empty() });
       this._lazy = { "ctx-bike": LAYERS_URL + "bike.geojson" };
+      // Bike lines: both bike layers below use opacity 0.5 (painted lanes, then paths/protected)
       m.addLayer({ id: "ctx-bike-lane", type: "line", source: "ctx-bike", minzoom: 10.5,
         filter: ["==", ["get", "kind"], "lane"], layout: { ...vis(false), "line-cap": "round" },
-        paint: { "line-color": CONTEXT_COLORS.bikeLane, "line-opacity": 0.85,
+        paint: { "line-color": CONTEXT_COLORS.bikeLane, "line-opacity": 0.5,
           "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 0.6, 13, 1.4, 17, 3] } });
       m.addLayer({ id: "ctx-bike", type: "line", source: "ctx-bike", minzoom: 8.5,
         filter: ["in", ["get", "kind"], ["literal", ["path", "protected"]]], layout: { ...vis(false), "line-cap": "round" },
-        paint: { "line-color": CONTEXT_COLORS.bike, "line-opacity": 0.9,
+        paint: { "line-color": CONTEXT_COLORS.bike, "line-opacity": 0.5,
           "line-width": ["interpolate", ["linear"], ["zoom"], 8.5, 0.8, 12, 1.8, 17, 4] } });
     } else if (vectorId) {
       m.addLayer({ id: "ctx-bike", type: "line", source: vectorId, "source-layer": "transportation", minzoom: 11,
         filter: ["all", ["==", ["get", "class"], "path"], ["==", ["get", "subclass"], "cycleway"]],
         layout: { ...vis(false), "line-cap": "round" },
-        paint: { "line-color": CONTEXT_COLORS.bike, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.2, 16, 3.5], "line-opacity": 0.85 } });
+        paint: { "line-color": CONTEXT_COLORS.bike, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.2, 16, 3.5], "line-opacity": 0.5 } });
     }
 
     // ---- Metro
@@ -109,14 +111,16 @@ export class MapLibreView {
       const width = ["interpolate", ["linear"], ["zoom"], 8, 2, 11, 3, 14, 4.8, 17, 7.5];
       const casing = ["interpolate", ["linear"], ["zoom"], 8, 3.4, 11, 5, 14, 7.5, 17, 10.5];
       m.addLayer({ id: "ctx-rail-casing", type: "line", source: "ctx-metro", layout: { ...vis(false), "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#ffffff", "line-width": casing, "line-opacity": ["case", ["get", "underground"], 0.6, 1] } });
+        paint: { "line-color": "#ffffff", "line-width": casing, "line-opacity": ["case", ["get", "underground"], 0.5, 0.5] } });
       // underground: same color, dashed and a little lighter
+      // Underground Metro lines: opacity 0.5 (dashed so they still read differently)
       m.addLayer({ id: "ctx-rail-under", type: "line", source: "ctx-metro", filter: ["==", ["get", "underground"], true],
         layout: { ...vis(false), "line-join": "round" },
-        paint: { "line-color": ["get", "color"], "line-width": width, "line-opacity": 0.7, "line-dasharray": [1.6, 1.1] } });
+        paint: { "line-color": ["get", "color"], "line-width": width, "line-opacity": 0.5, "line-dasharray": [1.6, 1.1] } });
       m.addLayer({ id: "ctx-rail", type: "line", source: "ctx-metro", filter: ["!=", ["get", "underground"], true],
         layout: { ...vis(false), "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": ["get", "color"], "line-width": width } });
+        // Above-ground Metro lines: opacity 0.5 keeps them soft so projects stand out
+        paint: { "line-color": ["get", "color"], "line-width": width, "line-opacity": 0.5 } });
       if (await have("stations.geojson")) {
         m.addSource("ctx-stations", { type: "geojson", data: LAYERS_URL + "stations.geojson" });
         m.addLayer({ id: "ctx-stations", type: "circle", source: "ctx-stations", minzoom: 11, layout: vis(false),
@@ -130,7 +134,7 @@ export class MapLibreView {
       m.addLayer({ id: "ctx-rail", type: "line", source: vectorId, "source-layer": "transportation",
         filter: ["all", ["==", ["get", "class"], "transit"], ["in", ["get", "subclass"], ["literal", ["subway", "light_rail", "monorail"]]]],
         layout: { ...vis(false), "line-cap": "round" },
-        paint: { "line-color": CONTEXT_COLORS.rail, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 16, 5] } });
+        paint: { "line-color": CONTEXT_COLORS.rail, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 16, 5], "line-opacity": 0.5 } });
     }
   }
 
@@ -159,7 +163,9 @@ export class MapLibreView {
       layout: { visibility: this.mode === "3d" ? "visible" : "none" },
       paint: {
         "fill-extrusion-color": ["match", ["get", "kind"],
-          "deck", STRUCTURE_COLORS.deck, "rail", STRUCTURE_COLORS.rail, "pillar", STRUCTURE_COLORS.pillar, "#999"],
+          "deck", STRUCTURE_COLORS.deck, "rail", STRUCTURE_COLORS.rail, "pillar", STRUCTURE_COLORS.pillar,
+          "podium", STRUCTURE_COLORS.podium, "tower", STRUCTURE_COLORS.tower,
+          "landmark", STRUCTURE_COLORS.landmark, "crown", STRUCTURE_COLORS.crown, "#999"],
         "fill-extrusion-height": ["get", "height"],
         "fill-extrusion-base": ["get", "base"],
         "fill-extrusion-opacity": 0.96,

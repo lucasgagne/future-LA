@@ -21,15 +21,8 @@
     <span class="byline" data-site-author></span>
   </header>
 
-  <section class="project-hero">
-    <div id="map" class="map"></div>
-    <div class="mode-toggle" role="group" aria-label="Map view">
-      <button data-mode="2d">2D</button>
-      <button data-mode="3d" class="active">3D</button>
-    </div>
-    <div class="fly-hint" id="fly-hint">Flying the route · drag or scroll to stop</div>
-  </section>
-
+  <!-- Page order: intro → embedded 3D map → your essay → scroll story → sources.
+       All of it is filled in by js/project.js from the project's file in content/projects/. -->
   <article class="article" id="article"></article>
 
   <script type="module" src="js/project.js"></script>
