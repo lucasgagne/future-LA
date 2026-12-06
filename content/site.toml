@@ -17,7 +17,7 @@ This site tracks real projects that are under construction or in planning, along
 # Hidden projects disappear from the map, the Projects page and prev/next links.
 # Their files stay untouched; empty the list to bring them back.
 hide = [
-  "rahabilitation-centers",        # file names, without .md
-]
+   
+] # file names, without .md
 hide_statuses = []                 # e.g. ["construction"]; options: built, construction, planned, idea
 # Tip: files whose names start with _ (like _template.md) are always skipped.

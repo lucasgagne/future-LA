@@ -148,6 +148,34 @@
    "body_md": "## The idea\nMacArthur Park sits in a prime centralized LA location. There is already a project underway to fence the park in an effort to prevent permanent homless encampment. But The area needs several more efforts to make it safe and convenient. By being directly next to DTLA, developing one neighborhood will directly affect the other. \n\n## What it would look like\n![MacArthur Park](images/macarthur-park.jpg)  \nMacArthur Park is already stunningly beautiful. The dream is to be able to enjoy this park without fear of being a criminal victim, or being subjected to the un-supported homeless encampments entrencthed in the park. \n\n## What it would take\n\nD-line extension, homeless shelter and rehabilitation, drug-crime enforcement, local investment into housing and retail.\n\n## The Big Picture- Puzzle Pieces coming together.\n\nWith the D-line extension, Wilshire Corridor Buildup, bike lane additions, and prime location of Westlake being asjacent to DTLA and Koreatown, Westlake Macarthur Park stands for a major comeback to become one of LA's most desirable locations. An increase in homeless shelter and rehabilitation centers would clear the parks massive homeless population and drug-related crime.\n\nAn additional \"Big Dig\" project of the 101 Freeway West of DTLA would remove an additional barrier between DTLA and create a much needed public greenspace in the East Los Angeles basin.\n"
   },
   {
+   "slug": "la-river-reimagined",
+   "title": "LA River Reimagined",
+   "status": "idea",
+   "status_label": "My idea",
+   "category": "Active transportation",
+   "summary": "Allow local artists to voluntarily paint the LA river banks, and create a portion with open park and water capture.",
+   "year": "2030-2050 (initial phase)",
+   "location": [
+    -118.224477,
+    34.068964
+   ],
+   "bbox": [
+    -118.224477,
+    34.068964,
+    -118.224477,
+    34.068964
+   ],
+   "length_km": null,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "icon": "",
+   "links": [],
+   "order": 100,
+   "chapters": [],
+   "body_md": "## The idea\n\nThere have been numerous plans to remodel the LA river banks in order to preserve their original flood-prevention engineering while creating a more scenic and public space. However most plans are extremely expensive with questionable ROI. I have full convition a free local artist redesign of the banks would make the current eye-sore significantly more beautiful and culturally significant. \n\nThe city has spend hundreds of thousands of dollars painting over graffiti artist designs in order to... preserve a grey concrete bank. It is my opinion that even an amature graffiti marking would be preferable and more interesting. \n\nAs a plan, use the \"Great Wall of LA\" in Studio City as a starting point.\n\nAs a phase 2, more ambitiolus portion, the city can open a section of the river (perhaps across LA River state park) to allow flooding during storms while having an open green space during dry seasons. The area can have a fence that authorities close at night and before storms to prevent any accidents. The flood basin can additionally have an underground water capture tank aiding in one of LA's long standing issues- water sourcing. \n\nThe concept I present is a recreational park that offers several concrete features that blend in with the natural and currently placed channel design. This includes a skate park, outdoor rock climbing park, basketball courts, and walking leisure space. The design maintains most of the current concrete downwards sloping design to continue current flood controls, with additional water capture flood gates along with more human-friendly designs. \n\n## What it would look like\nBefore\n![LA River Before](images/LA-river-skyline.jpeg)  \n\nAfter\n![LA River After](images/river-skyline-after.png)  \n\nThe Great Wall of LA\n![Current wall of LA](images/great-wall-la.jpg)  \nA small section of the LA river already has one side of the banks painted in murals. We could continue this effort by inviting volutary local artists. One side can be historic murals while the other has a more organic and abstract design. This is just one example idea, the possibilities are endless.\n\nAlong with a simple repaint (A low hanging fruit of a project) I outlined a conceptual recreational park. I will provide a  design/ model: coming soon.\n"
+  },
+  {
    "slug": "park-of-south-park",
    "title": "Park of South Park",
    "status": "idea",
@@ -174,6 +202,34 @@
    "order": 100,
    "chapters": [],
    "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nCurently the only public \"park\" in South Park is a fenced in concrete pocket park called the South Park Commons, which lacks public restroom and is strictly no-pets allowed. The neighborhood desperately needs a real park with public sports fascilities and walkable green space. \n\nThe park will provide an incentive and value boost to surrounding residential buildings in dire need of repair, as well as incentivise foot traffic which will boost local business.\n\nI chose the location 200 W Pico Blvd as it replaces a surface-level parking lot, sits across from luxury WREN aparmtnets and adjacent to the Olive St & Pico Blvd bus stop. There are multiple rotting depressed residential and retail buildings adjacent to and nearby the parking lot which could be redeveloped into desirable housing with the park as an anchor to the community. \n\nAs South Park lies on the southern edge of DTLA, there is little reason or incentive for pedestrians to venture towards the area dominated by surface level parking, vacant store fronts, and residential buildings without retail or food options. A park with tennis courts, basketball courts, and dog friendly land invites walkability and community gathering. \n\n\n## What it would look like\nBefore\n![Pico Before](images/south-park-park.png)  \n\nAfter\n![Pico After](images/park-after.png)\n\nThe After photo is modified with AI, and the particular design of the buildings and park is simply a placeholder. For now I'll let the user imagine creatively what a small but usable park in this pocket could bring to the neighborhood, and what a developer might build alongside it. WREN apartments (shown on left) is already a cornerstone of the block, and it currently faces a tagged up parking lot.\n## What it would take\n20 Million dollars should be more than enough.\n## The Big Picture- Puzzle Pieces coming together.\n\nThis project will tie together with Wilshire Blvd Build up, Olympic Skyway Bike Lane, and Downtown-Westlake revitalization.\n"
+  },
+  {
+   "slug": "rahabilitation-centers",
+   "title": "Skid Row Rehabilitation Centers",
+   "status": "idea",
+   "status_label": "My idea",
+   "category": "Urbanization",
+   "summary": "A drug and mental health rehabilitation center in DTLA that would take criminal actors off the streets and into direct rehabilitation and drug-withdrawl recovery. \n",
+   "year": "2038",
+   "location": [
+    -118.25017,
+    34.0412
+   ],
+   "bbox": [
+    -118.25017,
+    34.0412,
+    -118.25017,
+    34.0412
+   ],
+   "length_km": null,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "icon": "",
+   "links": [],
+   "order": 100,
+   "chapters": [],
+   "body_md": "## The idea\nWith over 4000 homeless people living in LA's skid row alone, the region makes up a fraction of the counties total homeless population. However, the densely populated region of homeless creates a particularly chaotic and drug infested envirnment, and being in the heart of the city means the population of skid row inevitably affects the rest of the downtown region and city. \n\nI don't propose the city attempts to house every single homeless person overnight. However, we could begin by moving drug users and criminal actors directly off the street and into rehabilitation fascilities. Almost any angeleno living in DTLA or who uses public train transit can attest that open drug use, sale, and possesion is rampant and visible. By starting with drug law breakers, the city handles the bulk of the problems surrounding homelessnes.\n\n\n## What it would take\nMillions of dollars and an ongoing professional industry. It would take tax payer investment, non-profit contributions, while creating work for social-working professionals, mental health professionals, and medical professionals. However the ROI would be huge as the streets become cleaner and safer, and local business and residential development would follow. \n\nHere's a 27 million fascility next to skid row that, at 220,000 square feet, could accomidate 1800 drug users effectively. with some modifications and height increases the number could be more. But by immediatly serving over a quarter of skid row's population, the center would immediatly benefit the community. \n\nWith a remodeling / repurposing of the building, along with professional support payments and drug/ treatment resources procurment, the project could easily inflate to over $100 million. However the property value increases in the area, along with additional spending and investment into the community, could easily create positive ROI on the project. Even with negative ROI, the quality of life for the community, as well as the rehabilitation patients, could make the project morally and economically justified. \n\n![For Sale Rehabilitation Center](images/rehab-center.png)  \n\n## The Big Picture- Puzzle Pieces coming together.\n\nBy targeting drug and criminal offending homeless populations first, the city removes the most dangerous and corrosive effects of homelessnes first. Once the remaining homless population is primarily sober peoples who are \"down on their luck\", rehabilitation and housing becomes far easier. Statistics show that this population is quite small in comparison to the mentally ill and drug addicted homeless population. \n\nRemoving drug use and addits from our streets reduced gang criminal activity associated with the industry, and also moves crime associated with those under the influence of drugs. It makes for a more peaceful and enjoyable atmosphere in which encouragews people walk to and from their homes, places of work, and shopping centers. Business in and around DTLA will benefit.\n"
   },
   {
    "slug": "wilshire-corridor-buildup",
@@ -459,5 +515,5 @@
    "body_md": "New light rail serving southeast LA County: Artesia, Cerritos, Bellflower, Paramount, Downey, South Gate, Cudahy, Bell, Huntington Park and Vernon. The first segment runs to the A Line's Slauson station.\n\nThe project is in design, with early utility and freight-rail relocation work under way. Metro's estimated completion is 2035.\n"
   }
  ],
- "built_at": "2026-12-05 13:29:21"
+ "built_at": "2026-12-06 12:27:15"
 }
