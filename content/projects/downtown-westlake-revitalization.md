@@ -4,7 +4,7 @@ status   = "idea"
 category = "Urbanization"
 icon     = "building"
 summary  = """ 
-Westlake and DTLA are neighboring regions facing similar problems: homelessness and drug crime. By enforcing drug laws and providing homeless shelters (see rehab center project link) we create the foundation necessary for future investment into retail, housing, hospitality around Westlake. The D Line adds another pillar to the DTLA<->Westlake relationship that can boost both economies simultaneously.  
+The end goal of several projects including DTLA drug rehabilitation centers, the planned construction of a fence around MacArthur park, and increased transit, will be a safer and cleaner Westlake.
 """
 year     = "2040"
 location = [-118.2768, 34.0598]   # [longitude, latitude], MacArthur Park
