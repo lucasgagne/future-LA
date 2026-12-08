@@ -11,7 +11,7 @@ applySiteInfo(site);
 document.title = site.title;
 $("#tagline").textContent = site.tagline;
 
-const STATUS_ORDER = ["idea", "construction", "planned", "built"];
+const STATUS_ORDER = ["idea", "construction", "planned"]; // add "built" back here if you ever need it
 const activeStatuses = new Set(STATUS_ORDER);
 let selected = null;
 

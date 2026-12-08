@@ -2,9 +2,11 @@
 title    = "Sepulveda Transit Corridor"
 status   = "planned"
 category = "Transit"
+icon     = "subway"
 summary  = "An underground heavy rail line under the Sepulveda Pass connecting the Valley and the Westside."
 year     = "TBD"
-location = [-118.4730, 34.1150]
+location = [-118.4467, 34.1100]   # pin on the route, in the Sepulveda Pass
+geometry = "sepulveda-transit-corridor.geojson"   # route line (from OpenStreetMap)
 links = [
   { label = "Metro project page", url = "https://www.metro.net/projects/sepulvedacorridor/" },
 ]

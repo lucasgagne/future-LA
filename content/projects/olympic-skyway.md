@@ -2,6 +2,7 @@
 title    = "Olympic E-Bike Skyway"
 status   = "idea"                     # built | construction | planned | idea
 category = "Mobility"
+icon     = "bike"
 summary  = "An elevated, protected e-bike highway above Olympic Blvd, from the LA River to the Santa Monica beach."
 year     = "Concept"
 geometry = "olympic-skyway.geojson"   # the route line, in content/geo/

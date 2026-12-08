@@ -2,6 +2,7 @@
 title    = "LA River Path"
 status   = "planned"
 category = "Active transportation"
+icon     = "walk"
 summary  = "Closing the 8-mile gap in the LA River bike and walking path through Downtown."
 year     = "2031 (initial phase)"
 location = [-118.2290, 34.0420]

@@ -1,0 +1,31 @@
+{
+ "type": "Feature",
+ "properties": {
+  "source": "Schematic route through the three LA ART stations: Union Station, Los Angeles State Historic Park (Chinatown), Dodger Stadium. Approximate."
+ },
+ "geometry": {
+  "type": "LineString",
+  "coordinates": [
+   [
+    -118.2368,
+    34.056
+   ],
+   [
+    -118.235,
+    34.0612
+   ],
+   [
+    -118.2343,
+    34.0646
+   ],
+   [
+    -118.2366,
+    34.0692
+   ],
+   [
+    -118.239,
+    34.0729
+   ]
+  ]
+ }
+}
