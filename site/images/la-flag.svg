@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">
+  <!-- Simplified LA city flag: green / gold / red with notched (zig-zag) edges, no city seal -->
+  <rect width="30" height="20" fill="#FFBB00"/>
+  <polygon fill="#00923F" points="0,0 10,0 11.8,2.5 10,5 11.8,7.5 10,10 11.8,12.5 10,15 11.8,17.5 10,20 0,20"/>
+  <polygon fill="#D52C27" points="30,0 20,0 18.2,2.5 20,5 18.2,7.5 20,10 18.2,12.5 20,15 18.2,17.5 20,20 30,20"/>
+</svg>

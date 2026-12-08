@@ -7,7 +7,7 @@ const { site, projects } = await loadData();
 applySiteInfo(site);
 document.title = `Projects · ${site.title}`;
 
-const STATUS_ORDER = ["idea", "construction", "planned", "built"];
+const STATUS_ORDER = ["idea", "construction", "planned"]; // add "built" back here if you ever need it
 const active = new Set(STATUS_ORDER);
 let query = "";
 

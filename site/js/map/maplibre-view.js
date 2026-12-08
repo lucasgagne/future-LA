@@ -329,13 +329,39 @@ export class MapLibreView {
     const [w, s, e, n] = p.bbox;
     const isPoint = Math.abs(e - w) < 1e-4 && Math.abs(n - s) < 1e-4;
     let target;
+    const cam = is3d ? VIEW_3D : { pitch: 0, bearing: 0 };
     if (isPoint) {
       target = { center: p.location, zoom: is3d ? 15 : 13.6 };
     } else {
-      const cam = this.map.cameraForBounds([[w, s], [e, n]], { padding: this.padding });
-      target = { center: cam.center, zoom: cam.zoom };
+      // Fit the project's box into the space left after padding (panel etc.).
+      // Done by hand: MapLibre's cameraForBounds also adds padding the map already
+      // remembers, which counted the panel twice and zoomed far out on long projects.
+      target = { center: [(w + e) / 2, (s + n) / 2], zoom: this._fitZoom(p.bbox, cam.bearing) - (is3d ? 0.2 : 0) };
     }
-    this.map.flyTo({ ...target, ...(is3d ? VIEW_3D : { pitch: 0, bearing: 0 }), padding: this.padding, duration, essential: true });
+    this.map.flyTo({ ...target, ...cam, padding: this.padding, duration, essential: true });
+  }
+
+  // Zoom level at which a [west, south, east, north] box fits the padded map area,
+  // allowing for the map's rotation (bearing).
+  _fitZoom([w, s, e, n], bearing = 0) {
+    const el = this.map.getContainer();
+    const pad = this.padding;
+    const availW = Math.max(80, el.clientWidth - pad.left - pad.right);
+    const availH = Math.max(80, el.clientHeight - pad.top - pad.bottom);
+    const mx = (lng) => (lng + 180) / 360;                         // Web Mercator, 0..1
+    const my = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2;
+    const cx = (mx(w) + mx(e)) / 2, cy = (my(s) + my(n)) / 2;
+    const r = (bearing * Math.PI) / 180, cos = Math.cos(r), sin = Math.sin(r);
+    let xs = [], ys = [];
+    for (const [x, y] of [[mx(w), my(n)], [mx(e), my(n)], [mx(e), my(s)], [mx(w), my(s)]]) {
+      const dx = x - cx, dy = y - cy;                               // rotate corners into screen space
+      xs.push(dx * cos + dy * sin);
+      ys.push(-dx * sin + dy * cos);
+    }
+    const spanX = Math.max(...xs) - Math.min(...xs) || 1e-9;
+    const spanY = Math.max(...ys) - Math.min(...ys) || 1e-9;
+    const zoom = Math.log2(Math.min(availW / (spanX * 512), availH / (spanY * 512)));
+    return Math.max(3, Math.min(16, zoom));
   }
 
   // Move the camera to an explicit view (used by story chapters).

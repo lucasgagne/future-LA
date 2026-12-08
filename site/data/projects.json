@@ -34,7 +34,7 @@
    "elevated": true,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "bike",
    "links": [],
    "order": 1,
    "chapters": [
@@ -125,7 +125,7 @@
    "status": "idea",
    "status_label": "My idea",
    "category": "Urbanization",
-   "summary": " \nWestlake and DTLA are neighboring regions facing similar problems- homelessness and drug crime. By enforcing drug laws and providing homeless shelters (see rehab center project link) we create the foundation necessary for future investment into retail, housing, hospitality around westlake. The D-line adds another pillar to the DTLA<->Westlake relationship that can boost both economies simultaneously.  \n",
+   "summary": " \nWestlake and DTLA are neighboring regions facing similar problems: homelessness and drug crime. By enforcing drug laws and providing homeless shelters (see rehab center project link) we create the foundation necessary for future investment into retail, housing, hospitality around Westlake. The D Line adds another pillar to the DTLA<->Westlake relationship that can boost both economies simultaneously.  \n",
    "year": "2040",
    "location": [
     -118.2768,
@@ -141,11 +141,11 @@
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "building",
    "links": [],
    "order": 100,
    "chapters": [],
-   "body_md": "## The idea\nMacArthur Park sits in a prime centralized LA location. There is already a project underway to fence the park in an effort to prevent permanent homless encampment. But The area needs several more efforts to make it safe and convenient. By being directly next to DTLA, developing one neighborhood will directly affect the other. \n\n## What it would look like\n![MacArthur Park](images/macarthur-park.jpg)  \nMacArthur Park is already stunningly beautiful. The dream is to be able to enjoy this park without fear of being a criminal victim, or being subjected to the un-supported homeless encampments entrencthed in the park. \n\n## What it would take\n\nD-line extension, homeless shelter and rehabilitation, drug-crime enforcement, local investment into housing and retail.\n\n## The Big Picture- Puzzle Pieces coming together.\n\nWith the D-line extension, Wilshire Corridor Buildup, bike lane additions, and prime location of Westlake being asjacent to DTLA and Koreatown, Westlake Macarthur Park stands for a major comeback to become one of LA's most desirable locations. An increase in homeless shelter and rehabilitation centers would clear the parks massive homeless population and drug-related crime.\n\nAn additional \"Big Dig\" project of the 101 Freeway West of DTLA would remove an additional barrier between DTLA and create a much needed public greenspace in the East Los Angeles basin.\n"
+   "body_md": "## The idea\nMacArthur Park sits in a prime centralized LA location. There is already a project underway to fence the park in an effort to prevent permanent homeless encampments. But the area needs several more efforts to make it safe and convenient. By being directly next to DTLA, developing one neighborhood will directly affect the other. \n\n## What it would look like\n![MacArthur Park](images/macarthur-park.jpg)  \nMacArthur Park is already stunningly beautiful. The dream is to be able to enjoy this park without fear of becoming a crime victim or being subjected to the unsupported homeless encampments entrenched in the park. \n\n## What it would take\n\nD Line extension, homeless shelter and rehabilitation, drug-crime enforcement, local investment into housing and retail.\n\n## The Big Picture: Puzzle Pieces Coming Together\n\nWith the D Line extension, Wilshire Corridor Buildup, bike lane additions, and prime location of Westlake being adjacent to DTLA and Koreatown, Westlake/MacArthur Park is poised for a major comeback to become one of LA's most desirable locations. An increase in homeless shelter and rehabilitation centers would clear the park's massive homeless population and drug-related crime.\n\nAn additional \"Big Dig\" project of the 101 Freeway West of DTLA would remove an additional barrier between DTLA and Westlake and create a much needed public greenspace in the East Los Angeles basin.\n"
   },
   {
    "slug": "la-river-reimagined",
@@ -153,7 +153,7 @@
    "status": "idea",
    "status_label": "My idea",
    "category": "Active transportation",
-   "summary": "Allow local artists to voluntarily paint the LA river banks, and create a portion with open park and water capture.",
+   "summary": "Allow local artists to voluntarily paint the LA River banks, and create a portion with open park and water capture.",
    "year": "2030-2050 (initial phase)",
    "location": [
     -118.224477,
@@ -169,11 +169,11 @@
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "water",
    "links": [],
    "order": 100,
    "chapters": [],
-   "body_md": "## The idea\n\nThere have been numerous plans to remodel the LA river banks in order to preserve their original flood-prevention engineering while creating a more scenic and public space. However most plans are extremely expensive with questionable ROI. I have full convition a free local artist redesign of the banks would make the current eye-sore significantly more beautiful and culturally significant. \n\nThe city has spend hundreds of thousands of dollars painting over graffiti artist designs in order to... preserve a grey concrete bank. It is my opinion that even an amature graffiti marking would be preferable and more interesting. \n\nAs a plan, use the \"Great Wall of LA\" in Studio City as a starting point.\n\nAs a phase 2, more ambitiolus portion, the city can open a section of the river (perhaps across LA River state park) to allow flooding during storms while having an open green space during dry seasons. The area can have a fence that authorities close at night and before storms to prevent any accidents. The flood basin can additionally have an underground water capture tank aiding in one of LA's long standing issues- water sourcing. \n\nThe concept I present is a recreational park that offers several concrete features that blend in with the natural and currently placed channel design. This includes a skate park, outdoor rock climbing park, basketball courts, and walking leisure space. The design maintains most of the current concrete downwards sloping design to continue current flood controls, with additional water capture flood gates along with more human-friendly designs. \n\n## What it would look like\nBefore\n![LA River Before](images/LA-river-skyline.jpeg)  \n\nAfter\n![LA River After](images/river-skyline-after.png)  \n\nThe Great Wall of LA\n![Current wall of LA](images/great-wall-la.jpg)  \nA small section of the LA river already has one side of the banks painted in murals. We could continue this effort by inviting volutary local artists. One side can be historic murals while the other has a more organic and abstract design. This is just one example idea, the possibilities are endless.\n\nAlong with a simple repaint (A low hanging fruit of a project) I outlined a conceptual recreational park. I will provide a  design/ model: coming soon.\n"
+   "body_md": "## The idea\n\nThere have been numerous plans to remodel the LA River banks in order to preserve their original flood-prevention engineering while creating a more scenic and public space. However, most plans are extremely expensive with questionable ROI. I have full conviction a free local artist redesign of the banks would make the current eye-sore significantly more beautiful and culturally significant. \n\nThe city has spent hundreds of thousands of dollars painting over graffiti artist designs in order to... preserve a grey concrete bank. It is my opinion that even an amateur graffiti marking would be preferable and more interesting. \n\nAs a plan, use the \"Great Wall of LA\" in Studio City as a starting point.\n\nAs a more ambitious Phase 2, the city can open a section of the river (perhaps across LA River state park) to allow flooding during storms while having an open green space during dry seasons. The area can have a fence that authorities close at night and before storms to prevent any accidents. The flood basin can additionally have an underground water capture tank aiding in one of LA's long standing issues- water sourcing. \n\nThe concept I present is a recreational park that offers several concrete features that blend in with the natural and currently placed channel design. This includes a skate park, outdoor rock climbing park, basketball courts, and walking leisure space. The design maintains most of the current concrete downwards sloping design to continue current flood controls, with additional water capture flood gates along with more human-friendly designs. \n\n## What it would look like\nBefore\n![LA River Before](images/LA-river-skyline.jpeg)  \n\nAfter\n![LA River After](images/river-skyline-after.png)  \n\nThe Great Wall of LA\n![Current wall of LA](images/great-wall-la.jpg)  \nA small section of the LA River already has one side of the banks painted in murals. We could continue this effort by inviting volunteer local artists. One side can be historic murals while the other has a more organic and abstract design. This is just one example idea; the possibilities are endless.\n\nAlong with a simple repaint (a low-hanging-fruit project), I outlined a conceptual recreational park. I will provide a design/model soon.\n"
   },
   {
    "slug": "park-of-south-park",
@@ -181,7 +181,7 @@
    "status": "idea",
    "status_label": "My idea",
    "category": "Urbanization",
-   "summary": "A small neighborhood park with huge community impact. Ironically, South Park in DTLA has no public green space. Being located adjacent to depressed properties will provide incentive for development and fuel local business.\n",
+   "summary": "A small neighborhood park with huge community impact. Ironically, South Park in DTLA has no public green space. Its location next to depressed properties will provide an incentive for development and fuel local business.\n",
    "year": "2030",
    "location": [
     -118.262838,
@@ -197,11 +197,11 @@
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "tree",
    "links": [],
    "order": 100,
    "chapters": [],
-   "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nCurently the only public \"park\" in South Park is a fenced in concrete pocket park called the South Park Commons, which lacks public restroom and is strictly no-pets allowed. The neighborhood desperately needs a real park with public sports fascilities and walkable green space. \n\nThe park will provide an incentive and value boost to surrounding residential buildings in dire need of repair, as well as incentivise foot traffic which will boost local business.\n\nI chose the location 200 W Pico Blvd as it replaces a surface-level parking lot, sits across from luxury WREN aparmtnets and adjacent to the Olive St & Pico Blvd bus stop. There are multiple rotting depressed residential and retail buildings adjacent to and nearby the parking lot which could be redeveloped into desirable housing with the park as an anchor to the community. \n\nAs South Park lies on the southern edge of DTLA, there is little reason or incentive for pedestrians to venture towards the area dominated by surface level parking, vacant store fronts, and residential buildings without retail or food options. A park with tennis courts, basketball courts, and dog friendly land invites walkability and community gathering. \n\n\n## What it would look like\nBefore\n![Pico Before](images/south-park-park.png)  \n\nAfter\n![Pico After](images/park-after.png)\n\nThe After photo is modified with AI, and the particular design of the buildings and park is simply a placeholder. For now I'll let the user imagine creatively what a small but usable park in this pocket could bring to the neighborhood, and what a developer might build alongside it. WREN apartments (shown on left) is already a cornerstone of the block, and it currently faces a tagged up parking lot.\n## What it would take\n20 Million dollars should be more than enough.\n## The Big Picture- Puzzle Pieces coming together.\n\nThis project will tie together with Wilshire Blvd Build up, Olympic Skyway Bike Lane, and Downtown-Westlake revitalization.\n"
+   "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nCurrently, the only public \"park\" in South Park is a fenced in concrete pocket park called the South Park Commons, which lacks public restrooms and strictly allows no pets. The neighborhood desperately needs a real park with public sports facilities and walkable green space. \n\nThe park will provide an incentive and value boost to surrounding residential buildings in dire need of repair, as well as encourage foot traffic which will boost local business.\n\nI chose the location 200 W Pico Blvd as it replaces a surface-level parking lot, sits across from luxury WREN apartments and adjacent to the Olive St & Pico Blvd bus stop. There are multiple rotting depressed residential and retail buildings adjacent to and nearby the parking lot which could be redeveloped into desirable housing with the park as an anchor to the community. \n\nAs South Park lies on the southern edge of DTLA, there is little reason or incentive for pedestrians to venture towards the area dominated by surface-level parking, vacant storefronts, and residential buildings without retail or food options. A park with tennis courts, basketball courts, and dog-friendly land invites walkability and community gathering. \n\n\n## What it would look like\nBefore\n![Pico Before](images/south-park-park.png)  \n\nAfter\n![Pico After](images/park-after.png)\n\nThe After photo is modified with AI, and the particular design of the buildings and park is simply a placeholder. For now, I'll let the reader imagine creatively what a small but usable park in this pocket could bring to the neighborhood, and what a developer might build alongside it. WREN apartments (shown on left) is already a cornerstone of the block, and it currently faces a tagged-up parking lot.\n## What it would take\n$20 million should be more than enough.\n## The Big Picture: Puzzle Pieces Coming Together\n\nThis project will tie together with the Wilshire Corridor Buildup, the Olympic E-Bike Skyway, and the Downtown Westlake Revitalization.\n"
   },
   {
    "slug": "rahabilitation-centers",
@@ -209,7 +209,7 @@
    "status": "idea",
    "status_label": "My idea",
    "category": "Urbanization",
-   "summary": "A drug and mental health rehabilitation center in DTLA that would take criminal actors off the streets and into direct rehabilitation and drug-withdrawl recovery. \n",
+   "summary": "A drug and mental health rehabilitation center in DTLA that would take criminal actors off the streets and into direct rehabilitation and drug-withdrawal recovery. \n",
    "year": "2038",
    "location": [
     -118.25017,
@@ -225,11 +225,11 @@
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "health",
    "links": [],
    "order": 100,
    "chapters": [],
-   "body_md": "## The idea\nWith over 4000 homeless people living in LA's skid row alone, the region makes up a fraction of the counties total homeless population. However, the densely populated region of homeless creates a particularly chaotic and drug infested envirnment, and being in the heart of the city means the population of skid row inevitably affects the rest of the downtown region and city. \n\nI don't propose the city attempts to house every single homeless person overnight. However, we could begin by moving drug users and criminal actors directly off the street and into rehabilitation fascilities. Almost any angeleno living in DTLA or who uses public train transit can attest that open drug use, sale, and possesion is rampant and visible. By starting with drug law breakers, the city handles the bulk of the problems surrounding homelessnes.\n\n\n## What it would take\nMillions of dollars and an ongoing professional industry. It would take tax payer investment, non-profit contributions, while creating work for social-working professionals, mental health professionals, and medical professionals. However the ROI would be huge as the streets become cleaner and safer, and local business and residential development would follow. \n\nHere's a 27 million fascility next to skid row that, at 220,000 square feet, could accomidate 1800 drug users effectively. with some modifications and height increases the number could be more. But by immediatly serving over a quarter of skid row's population, the center would immediatly benefit the community. \n\nWith a remodeling / repurposing of the building, along with professional support payments and drug/ treatment resources procurment, the project could easily inflate to over $100 million. However the property value increases in the area, along with additional spending and investment into the community, could easily create positive ROI on the project. Even with negative ROI, the quality of life for the community, as well as the rehabilitation patients, could make the project morally and economically justified. \n\n![For Sale Rehabilitation Center](images/rehab-center.png)  \n\n## The Big Picture- Puzzle Pieces coming together.\n\nBy targeting drug and criminal offending homeless populations first, the city removes the most dangerous and corrosive effects of homelessnes first. Once the remaining homless population is primarily sober peoples who are \"down on their luck\", rehabilitation and housing becomes far easier. Statistics show that this population is quite small in comparison to the mentally ill and drug addicted homeless population. \n\nRemoving drug use and addits from our streets reduced gang criminal activity associated with the industry, and also moves crime associated with those under the influence of drugs. It makes for a more peaceful and enjoyable atmosphere in which encouragews people walk to and from their homes, places of work, and shopping centers. Business in and around DTLA will benefit.\n"
+   "body_md": "## The idea\nWith over 4,000 homeless people living in LA's Skid Row alone, the area still makes up only a fraction of the county's total homeless population. However, the densely populated region of homeless creates a particularly chaotic and drug-infested environment, and being in the heart of the city means the population of Skid Row inevitably affects the rest of the downtown region and city. \n\nI don't propose the city attempts to house every single homeless person overnight. However, we could begin by moving drug users and criminal actors directly off the street and into rehabilitation facilities. Almost any Angeleno living in DTLA or who uses public train transit can attest that open drug use, sale, and possession are rampant and visible. By starting with drug law breakers, the city handles the bulk of the problems surrounding homelessness.\n\n\n## What it would take\nMillions of dollars and an ongoing professional industry. It would take taxpayer investment and nonprofit contributions, while creating work for social-working professionals, mental health professionals, and medical professionals. However, the ROI would be huge as the streets become cleaner and safer, and local business and residential development would follow. \n\nHere's a $27 million facility next to Skid Row that, at 220,000 square feet, could accommodate 1,800 drug users effectively. With some modifications and height increases the number could be more. By immediately serving over a quarter of Skid Row's population, the center would immediately benefit the community. \n\nWith a remodeling / repurposing of the building, along with professional support payments and drug/ treatment resource procurement, the project could easily inflate to over $100 million. However, the property value increases in the area, along with additional spending and investment into the community, could easily create positive ROI on the project. Even with negative ROI, the quality of life for the community, as well as the rehabilitation patients, could make the project morally and economically justified. \n\n![For Sale Rehabilitation Center](images/rehab-center.png)  \n\n## The Big Picture: Puzzle Pieces Coming Together\n\nBy targeting drug and criminal offending homeless populations first, the city removes the most dangerous and corrosive effects of homelessness first. Once the remaining homeless population is primarily sober people who are \"down on their luck\", rehabilitation and housing becomes far easier. Statistics show that this population is quite small in comparison to the mentally ill and drug addicted homeless population. \n\nRemoving drug use and addicts from our streets reduces gang activity associated with the drug trade, and also removes crime associated with those under the influence of drugs. It makes for a more peaceful and enjoyable atmosphere that encourages people to walk to and from their homes, places of work, and shopping centers. Business in and around DTLA will benefit.\n"
   },
   {
    "slug": "wilshire-corridor-buildup",
@@ -237,23 +237,23 @@
    "status": "idea",
    "status_label": "My idea",
    "category": "Urbanization",
-   "summary": "Although not an individual project, I believe a priority for LA should be to concentrate density along the Wilshire Corridor in order to increase housing and walkability through utlization of the city's only heavy rail line and connecting several already-built-disconnected urban cores (Santa Monica, Westwood/ Wilshire Corridor, Century City, Koreatown, DTLA).\n\n",
+   "summary": "Although not an individual project, I believe a priority for LA should be to concentrate density along the Wilshire Corridor in order to increase housing and walkability through utilization of the city's only heavy rail line and connecting several already-built but disconnected urban cores (Santa Monica, Westwood/Wilshire Corridor, Century City, Koreatown, DTLA).",
    "year": "2065\u20132100",
    "location": [
     -118.3444,
     34.0625
    ],
    "bbox": [
-    -118.50122,
-    34.01681,
+    -118.4465,
+    34.04797,
     -118.256,
     34.06727
    ],
-   "length_km": 25.25,
+   "length_km": 18.36,
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "building",
    "links": [],
    "order": 100,
    "chapters": [
@@ -310,7 +310,48 @@
      }
     }
    ],
-   "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nThe Wilshire Blvd connects some of LA's most interesting and desirable neighborhoods along a 15.8 mile strip. By focusing development and density along the BLVD, LA can mimic Saudi Arabia's \"The Line\" concept, building a narrow metropolis withing the city of LA. By focusing density, housing, retail, and jobs along a single strip that is connected by bus lane, 2-lane car access, and the heavy rail D-line, LA can create an extended walkable, connected neighborhood that spans the entire length of the LA basin. \n\nThe corridor would be walkable allowing the city to add much needed additional housing units, without needing to accomidate additional cars. The resulting skyline would be a long continous strip of medium-high skyscrapers that connect the already urbanized cores of Santa Monica, Century City, Miracle Mile, Koreatown, and DTLA. \n\nAlong the D line, the city can build tourism-focused transit to other attractions and hotels. Additional housing will also connect locals to Santa Monica, Centruy City and DTLA where much of the cities commercial offices presently sit. By concentrating additional population along the line, retail and commercial buildings are incentivised to build along the line which feeds into the snowball effect of a continuos convenient strip.\n\nThe rest of the city of LA will see reduced traffic and maintain their surburban spraweled neighborhood lifestyle. Housing values will increase as owning an entire SFH in a dense city becomes a premium, while rental prices stay balanced along with the additional housing supply. Even if rental prices increase outside of the strip- the additional supply will provide a solution for displaced locals. \n\n\n## Why Wilshire\n\nWilshire Blvd runs East<->West along LA's most notable and densely populated neighborhoods. LA's only heavy rail line will follow the Blvd from DTLA to [Westwood Village near UCLA](project.html?p=d-line-extension). Wilshire Blvd in Westwood already contains a dense highrise strip called the \"Wilshire Corridor\". The Blvd runs through several already dense urban cores, from Santa Monica to Westwood, passing by Century City, through Miracle Mile, Koreatown, Westlake, and finally Downtown Los Angeles. \n\nHistorically Los Angeles has continuously fought a battle between conservative \"NIMBY's\" who seek to maintain the status quo, and progressive urbanists who seeks to utilize the vast potential of the LA basin while serving several outstanding issues such as the housing affordability, inadequate public transportation, and homelessness services. \n\nThe solution I propose is to focus the urbanization of Los Angeles, including additional housing projects, public transit, and tourism services, along the single street of Wilshire Blvd. This will work because a heavy rail is already underway along the Blvd, and the street connects or gets nearby the majority of LA's desirable neighborhoods, tourist attractions, and commercial job centers. Additionally, by concentrating efforts into a single strip, several different regions of the city will see benefit while allowing the rest of the city to maintain its status quo if they choose. \n\n## What it would look like\n![Wilshire Blvd Built-Up](images/built-up.png)  \nA long, continous set of highrises runing across the northern end of the LA basin. Several disconnected skyline cores would be connected forming one of the worlds most unique and interesting continuous skylines.  \n## What it would take\n\nUnfortunately, development projects in LA are mostly privately funded, and the reason the corridor has not been built is largely due to supply and demand economics. \\n\n\nHowever, the city of LA, Metro board, and BID (business improvment districts) can work together and pool funds in order to incentivise development. Like a snowball building size and momentum, the more we build along Wilshire the more benefit developers will see by adding to the supply. \n \n\n## The Big Picture- Puzzle Pieces coming together.\n\nYou will notice with most of my ideas, I am seeking to provide pivotal pillars that will come together to for a cathedral of beautiy and possibility. \n\nThe Densified Wilshire Corridor will seamlessly benefit and advantage the housing crisis, walkability/transportation crisis, and provide a new life/access to Westlake/Macarthur Park neighborhood along with a struggling Downtown LA.\n"
+   "body_md": "<!--\n  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.\n  Quick Markdown guide:\n    ## Big heading        ### Smaller heading\n    Blank line between paragraphs.\n    **bold**   *italic*   [link text](https://example.com)\n    - bullet point\n    ![caption](images/my-picture.jpg)   (put pictures in site/images/)\n  These notes are hidden on the site because they're inside a comment.\n\n  (Old placeholder text that was copied from the D Line page, kept here in case you want it:\n   \"The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...\")\n-->\n\n## The idea\nWilshire Blvd connects some of LA's most interesting and desirable neighborhoods along a 15.8-mile strip. By focusing development and density along the Blvd, LA can mimic Saudi Arabia's \"The Line\" concept, building a narrow metropolis within the city of LA. By focusing density, housing, retail, and jobs along a single strip that is connected by bus lane, 2-lane car access, and the heavy rail D Line, LA can create an extended walkable, connected neighborhood that spans the entire length of the LA basin. \n\nThe corridor would be walkable, allowing the city to add much needed additional housing units, without needing to accommodate additional cars. The resulting skyline would be a long, continuous strip of medium-high skyscrapers that connect the already urbanized cores of Santa Monica, Century City, Miracle Mile, Koreatown, and DTLA. \n\nAlong the D line, the city can build tourism-focused transit to other attractions and hotels. Additional housing will also connect locals to Santa Monica, Century City and DTLA, where much of the city's commercial offices presently sit. By concentrating additional population along the line, retail and commercial developers are incentivized to build along the line which feeds into the snowball effect of a continuous, convenient strip.\n\nThe rest of the city of LA will see reduced traffic and maintain their suburban, sprawling neighborhood lifestyle. Housing values will increase as owning an entire SFH in a dense city becomes a premium, while rental prices stay balanced along with the additional housing supply. Even if rental prices increase outside of the strip- the additional supply will provide a solution for displaced locals. \n\n\n## Why Wilshire\n\nWilshire Blvd runs East<->West along LA's most notable and densely populated neighborhoods. LA's only heavy rail line will follow the Blvd from DTLA to [Westwood Village near UCLA](project.html?p=d-line-extension). Wilshire Blvd in Westwood already contains a dense highrise strip called the \"Wilshire Corridor\". The Blvd runs through several already dense urban cores, from Santa Monica to Westwood, passing by Century City, through Miracle Mile, Koreatown, Westlake, and finally Downtown Los Angeles. \n\nHistorically Los Angeles has continuously fought a battle between conservative \"NIMBYs\" who seek to maintain the status quo, and progressive urbanists who seek to utilize the vast potential of the LA basin while serving several outstanding issues such as housing affordability, inadequate public transportation, and homelessness services. \n\nThe solution I propose is to focus the urbanization of Los Angeles, including additional housing projects, public transit, and tourism services, along the single street of Wilshire Blvd. This will work because a heavy rail line is already under way along the Blvd, and the street connects to or passes near the majority of LA's desirable neighborhoods, tourist attractions, and commercial job centers. Additionally, by concentrating efforts into a single strip, several different regions of the city will see benefit while allowing the rest of the city to maintain its status quo if they choose. \n\n## What it would look like\n![Wilshire Blvd Built-Up](images/built-up.png)  \nA long, continuous set of high-rises running across the northern end of the LA basin. Several disconnected skyline cores would be connected forming one of the world's most unique and interesting continuous skylines.  \n## What it would take\n\nUnfortunately, development projects in LA are mostly privately funded, and the reason the corridor has not been built is largely due to supply-and-demand economics.\n\nHowever, the city of LA, Metro board, and BIDs (business improvement districts) can work together and pool funds in order to incentivize development. Like a snowball building size and momentum, the more we build along Wilshire the more benefit developers will see by adding to the supply. \n \n\n## The Big Picture: Puzzle Pieces Coming Together\n\nYou will notice with most of my ideas, I am seeking to provide pivotal pillars that will come together to form a cathedral of beauty and possibility. \n\nThe Densified Wilshire Corridor will seamlessly benefit and advantage the housing crisis, walkability/transportation crisis, and provide a new life/access to the Westlake/MacArthur Park neighborhood along with a struggling Downtown LA.\n"
+  },
+  {
+   "slug": "dodger-stadium-gondola",
+   "title": "Dodger Stadium Gondola (LA ART)",
+   "status": "planned",
+   "status_label": "Planned",
+   "category": "Aerial transit",
+   "summary": "A proposed 1.2-mile aerial gondola from Union Station over Chinatown to Dodger Stadium, with a stop at Los Angeles State Historic Park.",
+   "year": "TBD",
+   "location": [
+    -118.2343,
+    34.0646
+   ],
+   "bbox": [
+    -118.239,
+    34.056,
+    -118.2343,
+    34.0729
+   ],
+   "length_km": 2.0,
+   "elevated": false,
+   "model": "",
+   "image": "",
+   "icon": "gondola",
+   "links": [
+    {
+     "label": "LA ART project website",
+     "url": "https://www.laart.la"
+    },
+    {
+     "label": "Planetizen: State Parks Commission approval (Dec 2026)",
+     "url": "https://www.planetizen.com/news/2026/12/138999-los-angeles-gondola-dodgers-stadium-gains-key-victory"
+    },
+    {
+     "label": "LAist: Dodger Stadium traffic and the gondola",
+     "url": "https://laist.com/news/transportation/dodger-stadium-traffic-gondola-walking-paths-buses-what-should-la-do"
+    }
+   ],
+   "order": 100,
+   "chapters": [],
+   "body_md": "Los Angeles Aerial Rapid Transit (LA ART) is a proposed zero-emission gondola linking Union Station and Dodger Stadium, passing over Chinatown and the 110 Freeway. It would have three stations: Union Station, Los Angeles State Historic Park next to Chinatown, and Dodger Stadium. The ride would take about seven minutes, and the system could carry up to 5,500 people per hour in each direction.\n\nThe roughly $500 million project is privately funded and has been in the works since 2018. Metro's board certified its environmental report, a state appeals court later required an additional study on construction noise, and in December 2026 the California State Park and Recreation Commission voted to allow the line to pass through Los Angeles State Historic Park. It still needs other approvals, including from the City of Los Angeles and Caltrans, and opponents continue to challenge it.\n\n*The route shown on the map is a sketch through the three station locations, not the exact cable alignment.*\n"
   },
   {
    "slug": "east-sfv-light-rail",
@@ -325,16 +366,16 @@
     34.2214
    ],
    "bbox": [
-    -118.4489,
-    34.2214,
-    -118.4489,
-    34.2214
+    -118.45029,
+    34.1805,
+    -118.42279,
+    34.26558
    ],
-   "length_km": null,
+   "length_km": 10.57,
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "tram",
    "links": [
     {
      "label": "Metro project page",
@@ -367,7 +408,7 @@
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "walk",
    "links": [
     {
      "label": "Metro project page",
@@ -391,16 +432,16 @@
     33.9452
    ],
    "bbox": [
-    -118.393,
-    33.9452,
-    -118.393,
-    33.9452
+    -118.40772,
+    33.94377,
+    -118.37425,
+    33.94964
    ],
-   "length_km": null,
+   "length_km": 3.57,
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "tram",
    "links": [
     {
      "label": "ABC7: opening delayed to at least January 2027",
@@ -433,7 +474,7 @@
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "subway",
    "links": [
     {
      "label": "Metro project page",
@@ -457,20 +498,20 @@
    "summary": "An underground heavy rail line under the Sepulveda Pass connecting the Valley and the Westside.",
    "year": "TBD",
    "location": [
-    -118.473,
-    34.115
+    -118.4467,
+    34.11
    ],
    "bbox": [
-    -118.473,
-    34.115,
-    -118.473,
-    34.115
+    -118.44863,
+    34.02716,
+    -118.42854,
+    34.21226
    ],
-   "length_km": null,
+   "length_km": 20.91,
    "elevated": false,
    "model": "",
    "image": "",
-   "icon": "",
+   "icon": "subway",
    "links": [
     {
      "label": "Metro project page",
@@ -480,40 +521,7 @@
    "order": 100,
    "chapters": [],
    "body_md": "In January 2026 the Metro Board chose its preferred alternative: underground heavy rail between the Van Nuys Metrolink station and the E Line Expo/Sepulveda station. It offers a transit alternative to the 405 through the pass.\n"
-  },
-  {
-   "slug": "southeast-gateway-line",
-   "title": "Southeast Gateway Line",
-   "status": "planned",
-   "status_label": "Planned",
-   "category": "Transit",
-   "summary": "A 14.5-mile light rail line from Artesia to the A Line in South LA.",
-   "year": "2035",
-   "location": [
-    -118.188,
-    33.942
-   ],
-   "bbox": [
-    -118.188,
-    33.942,
-    -118.188,
-    33.942
-   ],
-   "length_km": null,
-   "elevated": false,
-   "model": "",
-   "image": "",
-   "icon": "",
-   "links": [
-    {
-     "label": "Metro project page",
-     "url": "https://www.metro.net/projects/southeastgateway/"
-    }
-   ],
-   "order": 100,
-   "chapters": [],
-   "body_md": "New light rail serving southeast LA County: Artesia, Cerritos, Bellflower, Paramount, Downey, South Gate, Cudahy, Bell, Huntington Park and Vernon. The first segment runs to the A Line's Slauson station.\n\nThe project is in design, with early utility and freight-rail relocation work under way. Metro's estimated completion is 2035.\n"
   }
  ],
- "built_at": "2026-12-06 12:27:15"
+ "built_at": "2026-12-07 18:55:45"
 }

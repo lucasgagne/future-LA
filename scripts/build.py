@@ -413,6 +413,11 @@ def build(verbose: bool = True) -> bool:
         site_cfg = tomllib.loads((CONTENT / "site.toml").read_text())
     except FileNotFoundError:
         site_cfg = {}
+    except tomllib.TOMLDecodeError as e:
+        print(f"\n✗ Build failed: content/site.toml isn't valid TOML: {e}\n"
+              "   Common causes: text without quotes (\"like this\"), a missing comma between list items,\n"
+              "   or a missing closing ] or \"\"\".", file=sys.stderr)
+        return False
 
     projects, shapes, structures, errors = [], [], [], []
 

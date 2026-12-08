@@ -1,7 +1,7 @@
 {
  "type": "Feature",
  "properties": {
-  "source": "Centerline traced from OpenStreetMap ways named Wilshire Boulevard (\u00a9 OpenStreetMap contributors). Grand Ave (DTLA) to Ocean Ave (Santa Monica)."
+  "source": "Centerline traced from OpenStreetMap ways named Wilshire Boulevard (\u00a9 OpenStreetMap contributors). Grand Ave (DTLA) to Veteran Ave (Westwood)."
  },
  "geometry": {
   "type": "LineString",
@@ -131,52 +131,8 @@
     34.05928
    ],
    [
-    -118.44867,
-    34.0575
-   ],
-   [
-    -118.45004,
-    34.05695
-   ],
-   [
-    -118.45325,
-    34.05518
-   ],
-   [
-    -118.4543,
-    34.05478
-   ],
-   [
-    -118.45649,
-    34.05413
-   ],
-   [
-    -118.45724,
-    34.05377
-   ],
-   [
-    -118.45773,
-    34.05339
-   ],
-   [
-    -118.4581,
-    34.05293
-   ],
-   [
-    -118.4587,
-    34.05156
-   ],
-   [
-    -118.45902,
-    34.05106
-   ],
-   [
-    -118.46052,
-    34.04974
-   ],
-   [
-    -118.50122,
-    34.01681
+    -118.4465,
+    34.05809
    ]
   ]
  }
