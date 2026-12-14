@@ -10,20 +10,6 @@ location = [-118.262838, 34.037759]   # [longitude, latitude], 200 W Pico Blvd
 
 +++
 
-<!--
-  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.
-  Quick Markdown guide:
-    ## Big heading        ### Smaller heading
-    Blank line between paragraphs.
-    **bold**   *italic*   [link text](https://example.com)
-    - bullet point
-    ![caption](images/my-picture.jpg)   (put pictures in site/images/)
-  These notes are hidden on the site because they're inside a comment.
-
-  (Old placeholder text that was copied from the D Line page, kept here in case you want it:
-   "The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...")
--->
-
 ## The idea
 Currently, the only public "park" in South Park is a fenced in concrete pocket park called the South Park Commons, which lacks public restrooms and strictly allows no pets. The neighborhood desperately needs a real park with public sports facilities and walkable green space. 
 

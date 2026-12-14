@@ -76,8 +76,6 @@ The deck comes down to the **Santa Monica Beach Path** just north of the pier: f
 """
 +++
 
-> **Draft:** a starting outline. Rewrite it in your own words.
-
 ## The idea
 
 A continuous, grade-separated e-bike and scooter highway running above Olympic Boulevard, all the way from the **LA River** in the east to the **Santa Monica beach path** in the west. No cross traffic, no car doors, no stoplights.

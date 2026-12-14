@@ -65,7 +65,7 @@ side    = "south"
 
 
 
-# ---- Scroll story (draft, rewrite freely) -----------------------------------
+# ---- Scroll story --------------------------------------------------------
 [[chapters]]
 title   = "Westwood to Downtown"
 center  = [-118.3950, 34.0700]
@@ -103,20 +103,6 @@ text  = """
 Past MacArthur Park, the corridor meets the Downtown skyline.
 """
 +++
-
-<!--
-  ESSAY: write freely below. Everything here appears between the 3D map and the scroll story.
-  Quick Markdown guide:
-    ## Big heading        ### Smaller heading
-    Blank line between paragraphs.
-    **bold**   *italic*   [link text](https://example.com)
-    - bullet point
-    ![caption](images/my-picture.jpg)   (put pictures in site/images/)
-  These notes are hidden on the site because they're inside a comment.
-
-  (Old placeholder text that was copied from the D Line page, kept here in case you want it:
-   "The D Line extension takes the subway west from Wilshire/Western to the VA hospital in Westwood...")
--->
 
 ## The idea
 Wilshire Blvd connects some of LA's most interesting and desirable neighborhoods along a 15.8-mile strip. By focusing development and density along the Blvd, LA can mimic Saudi Arabia's "The Line" concept, building a narrow metropolis within the city of LA. By focusing density, housing, retail, and jobs along a single strip that is connected by bus lane, 2-lane car access, and the heavy rail D Line, LA can create an extended walkable, connected neighborhood that spans the entire length of the LA basin. 

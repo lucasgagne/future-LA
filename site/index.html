@@ -33,16 +33,20 @@
     <section class="map-stage">
       <div id="map" class="map"></div>
 
-      <div class="mode-toggle" role="group" aria-label="Map view">
-        <button data-mode="2d" class="active">2D</button>
-        <button data-mode="3d">3D</button>
-      </div>
+      <!-- Map controls. On phones they fold into the "Layers" button (see style.css, "phones"). -->
+      <div class="map-tools" id="map-tools">
+        <button class="tools-btn" id="tools-btn" aria-expanded="false">Layers</button>
+        <div class="mode-toggle" role="group" aria-label="Map view">
+          <button data-mode="2d" class="active">2D</button>
+          <button data-mode="3d">3D</button>
+        </div>
 
-      <div class="layers-box">
-        <span class="title">Existing</span>
-        <label><input type="checkbox" data-layer="rail"><span class="swatch rail"></span>Metro rail</label>
-        <label><input type="checkbox" data-layer="bike"><span class="swatch bike"></span>Bike network</label>
-        <span class="hint" id="layer-hint" hidden></span>
+        <div class="layers-box">
+          <span class="title">Existing</span>
+          <label><input type="checkbox" data-layer="rail"><span class="swatch rail"></span>Metro rail</label>
+          <label><input type="checkbox" data-layer="bike"><span class="swatch bike"></span>Bike network</label>
+          <span class="hint" id="layer-hint" hidden></span>
+        </div>
       </div>
 
       <div class="legend" id="legend"></div>

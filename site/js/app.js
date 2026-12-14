@@ -5,6 +5,7 @@ import { iconFor, iconSvg } from "./icons.js";
 
 const $ = (sel) => document.querySelector(sel);
 const PANEL_WIDTH = 410; // px kept clear on the right when the panel is open
+const isPhone = () => window.matchMedia("(max-width: 820px)").matches;
 
 const { site, projects, shapes, structures } = await loadData();
 applySiteInfo(site);
@@ -16,7 +17,8 @@ const activeStatuses = new Set(STATUS_ORDER);
 let selected = null;
 
 // ---------------------------------------------------------------- map
-const view = createMapView($("#map"));
+// On phones the map is "cooperative": one finger scrolls the page, two fingers move the map.
+const view = createMapView($("#map"), { cooperative: isPhone() });
 await view.ready;
 view.setData({ projects, shapes, structures });
 view.on("select", (slug) => select(slug));
@@ -25,6 +27,12 @@ view.on("flight", (on) => $("#fly-hint").classList.toggle("show", on));
 view.on("mode", (mode) => document.querySelectorAll(".mode-toggle button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode)));
 
 document.querySelectorAll(".mode-toggle button").forEach((b) => b.addEventListener("click", () => view.setMode(b.dataset.mode)));
+
+// Phones: the "Layers" button opens/closes the folded map controls.
+$("#tools-btn").addEventListener("click", () => {
+  const open = $("#map-tools").classList.toggle("open");
+  $("#tools-btn").setAttribute("aria-expanded", open);
+});
 document.querySelectorAll(".layers-box input").forEach((box) => box.addEventListener("change", () => {
   view.setContextLayer(box.dataset.layer, box.checked);
   const rail = $('[data-layer="rail"]').checked, bike = $('[data-layer="bike"]').checked;
@@ -68,7 +76,10 @@ function renderList() {
       </div>
     </button>`).join("");
   document.querySelectorAll(".card").forEach((card) => {
-    card.addEventListener("click", () => select(card.dataset.slug));
+    card.addEventListener("click", () => {
+      select(card.dataset.slug);
+      if (isPhone()) window.scrollTo({ top: 0, behavior: "smooth" }); // the map is at the top on phones
+    });
     card.addEventListener("mouseenter", () => view.highlight(card.dataset.slug));
     card.addEventListener("mouseleave", () => view.highlight(null));
   });
@@ -96,21 +107,29 @@ function select(slug) {
       ${route ? `<button class="btn ${p.status === "idea" ? "accent" : ""}" id="fly">▶ Fly the route</button>` : ""}
     </div>`;
   $("#panel").classList.add("open");
-  const narrow = window.innerWidth <= 820;
-  view.setPadding(narrow ? { right: 40, bottom: $("#panel").offsetHeight + 20 } : { right: PANEL_WIDTH, bottom: 40 });
+  view.setPadding(isPhone() ? { top: 56, right: 24, left: 24, bottom: $("#panel").offsetHeight + 24 } : { right: PANEL_WIDTH, bottom: 40 });
   view.setSelected(slug);
   view.focus(slug);
   $("#fly")?.addEventListener("click", () => view.flyRoute(slug));
   renderList();
 }
 
-$("#panel-close").addEventListener("click", () => {
+function closePanel() {
   $("#panel").classList.remove("open");
   selected = null;
   view.setSelected(null);
   history.replaceState(null, "", location.pathname);
-  view.setPadding({ right: 40, bottom: 40 });
+  view.setPadding({ top: 40, right: 40, bottom: 40, left: 40 });
   renderList();
+}
+$("#panel-close").addEventListener("click", closePanel);
+
+// Phones: swipe the bottom card down to dismiss it.
+let touchY = null;
+$("#panel").addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+$("#panel").addEventListener("touchend", (e) => {
+  if (touchY !== null && e.changedTouches[0].clientY - touchY > 50) closePanel();
+  touchY = null;
 });
 
 renderChips();
