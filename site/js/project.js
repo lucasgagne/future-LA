@@ -90,7 +90,8 @@ async function projectMap(el) {
   const view = createMapView(el, { mode: "3d", cooperative: true });
   await view.ready;
   view.setData(data);
-  view.setPadding({ top: 50, right: 50, bottom: 50, left: 50 });
+  const pad = window.matchMedia("(max-width: 820px)").matches ? 20 : 50; // phones: less margin, bigger project
+  view.setPadding({ top: pad, right: pad, bottom: pad, left: pad });
   view.setSelected(p.slug);
   view.on("select", (s) => { if (s !== p.slug) location.href = `project.html?p=${encodeURIComponent(s)}`; });
   return view;
@@ -134,7 +135,11 @@ if (story) {
     for (const e of entries) {
       if (e.isIntersecting) goTo(e.target.classList.contains("story-head") ? -1 : +e.target.dataset.index);
     }
-  }, { rootMargin: "-45% 0px -45% 0px" });
+  }, {
+    // Desktop: a chapter activates at the middle of the screen. Phones: lower down,
+    // below the pinned map, so the active card isn't hidden behind it.
+    rootMargin: window.matchMedia("(max-width: 820px)").matches ? "-62% 0px -22% 0px" : "-45% 0px -45% 0px",
+  });
   io.observe($(".story-head"));
   document.querySelectorAll(".chapter").forEach((el) => io.observe(el));
 }

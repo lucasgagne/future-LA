@@ -347,7 +347,7 @@ body.has-story .article { margin: 0; width: 42%; max-width: none; padding: 38px 
 
   /* ---- home: map on top (42% of the screen), list below -------------------- */
   .map-layout { grid-template-rows: 42vh auto; }
-  .map-stage { height: 42vh; }
+  .map-stage { height: 42vh; overflow: hidden; }  /* keeps the hidden bottom card from peeking out */
   .sidebar { padding: 20px 16px 40px; }
   .sidebar h1 { font-size: 23px; margin-bottom: 6px; }
   .tagline { font-size: 13.5px; margin-bottom: 14px; }
@@ -393,7 +393,7 @@ body.has-story .article { margin: 0; width: 42%; max-width: none; padding: 38px 
   .crumbs { gap: 12px; font-size: 13px; }
   .embed .mode-toggle { top: 8px; left: 8px; }
   .embed .mode-toggle button { padding: 5px 11px; font-size: 12px; }
-  .embed-fly { right: 8px; bottom: 8px; padding: 7px 11px; font-size: 12.5px; }
+  .embed-fly { right: auto; left: 8px; bottom: 8px; padding: 7px 11px; font-size: 12.5px; }
   .prose { font-size: 15.5px; }
   .essay h2 { font-size: 21px; margin-top: 32px; }
 

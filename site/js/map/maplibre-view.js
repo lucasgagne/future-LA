@@ -40,7 +40,14 @@ export class MapLibreView {
     this.map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
 
     this.tooltip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "fl-tip" });
-    this.ready = new Promise((resolve) => this.map.on("load", async () => { await this._setup(); resolve(this); }));
+    this.ready = new Promise((resolve) => this.map.on("load", async () => {
+      await this._setup();
+      // Small maps (phones, embedded boxes): start with the map credits folded into the ⓘ button.
+      if (container.clientWidth < 520) {
+        container.querySelectorAll(".maplibregl-ctrl-attrib").forEach((el) => el.classList.remove("maplibregl-compact-show"));
+      }
+      resolve(this);
+    }));
   }
 
   on(event, fn) { (this.handlers[event] ||= []).push(fn); return this; }
